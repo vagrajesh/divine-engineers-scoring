@@ -51,9 +51,9 @@ nav a[aria-current]{background:#ffffff26;box-shadow:inset 0 -3px var(--lime)}
 @media(max-width:1099px){#tot{flex:1}}@media(max-width:900px){#tot{gap:8px}}
 </style>
 <header class="title"><div class="in"><span class="logos"><img src="logo-divine-engineers.png" alt="Divine Engineers logo" width="185" height="240"><img src="logo-fll-challenge.png" alt="FIRST LEGO League Challenge logo" width="432" height="240"><img src="logo-bioglow.png" alt="BIOGLOW season logo" width="420" height="240"></span><div style="flex:1 1 220px"><h1 id="vName">Settings</h1><p>Divine Engineers, team 67453</p></div>
-<nav aria-label="Views"><a href="#score" class="go">Back to scoring</a><a href="#result">Run result</a><a href="#runs">Saved runs</a><a href="#missions">Mission success</a><a href="#setup">Settings</a></nav></div></header>
+<nav aria-label="Views"><a href="#score" class="go">Back to scoring</a><a href="#result">Run result</a><a href="#runs">Saved runs</a><a href="#missions">Mission success</a><a href="#setup">Settings</a><a href="#team" id="nTeam">Team</a></nav></div></header>
 <header class="top" id="top"><button id="tot" aria-label="Open run result"><b class="num" id="tScore">0</b><span><strong id="tOf"></strong><small id="tSub"></small><span class="bar" style="display:block"><i id="tBar"></i></span></span></button><span class="logos"><img src="logo-divine-engineers.png" alt="Divine Engineers logo" width="185" height="240"><img src="logo-fll-challenge.png" alt="FIRST LEGO League Challenge logo" width="432" height="240"><img src="logo-bioglow.png" alt="BIOGLOW season logo" width="420" height="240"></span><svg id="art" viewBox="0 0 210 66" aria-hidden="true"><defs><linearGradient id="cap" x2="0" y2="1"><stop stop-color="#e58cff"/><stop offset="1" stop-color="#8a3fd1"/></linearGradient><linearGradient id="cp2" x2="0" y2="1"><stop stop-color="#6ff0dd"/><stop offset="1" stop-color="#1c9c93"/></linearGradient><radialGradient id="gl"><stop stop-color="#bbe34d" stop-opacity=".55"/><stop offset="1" stop-color="#bbe34d" stop-opacity="0"/></radialGradient></defs><ellipse cx="86" cy="44" rx="80" ry="34" fill="url(#gl)"/><path d="M0 66C10 40 22 30 34 26 28 40 24 52 22 66ZM150 66c4-22 18-34 34-38-8 12-12 26-12 38Z" fill="#0b3b45"/><path d="M61 66c3-12 3-20 1-30h13c-2 12-1 20 3 30Z" fill="#f5e6ff"/><path d="M36 38C38 18 54 8 69 8s31 10 33 30c-20 7-46 7-66 0Z" fill="url(#cap)"/><g fill="#ffe9ff"><circle cx="55" cy="24" r="4"/><circle cx="72" cy="17" r="3.4"/><circle cx="85" cy="28" r="4.4"/></g><path d="M116 66c2-8 2-13 1-20h9c-1 8 0 13 2 20Z" fill="#e0fffa"/><path d="M99 47c1-13 11-20 22-20s21 7 22 20c-13 5-31 5-44 0Z" fill="url(#cp2)"/><g fill="#eafffb"><circle cx="113" cy="38" r="2.8"/><circle cx="127" cy="35" r="3.2"/></g><g fill="#d9f77e"><circle cx="26" cy="16" r="2"/><circle cx="110" cy="13" r="2.4"/><circle cx="150" cy="22" r="1.8"/><circle cx="176" cy="12" r="2.2"/><circle cx="12" cy="34" r="1.6"/></g></svg><div class="clock" id="clock" role="group" aria-label="Match timer"><b class="num" id="tTime" role="timer">2:30</b><button id="tGo">Start</button><button id="tReset">Reset</button></div><button id="clear1" aria-label="Clear sheet">Clear</button><button class="go" id="save1">Save run</button><button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2h16M2 8h16M2 14h16"/></svg><span>Menu</span></button>
-<div id="menu" hidden><a href="#result">Run result</a><a href="#runs">Saved runs</a><a href="#missions">Mission success</a><a href="#setup">Settings</a><a href="team.html">Team app and shared log</a><button id="mClear">Clear sheet</button><span class="logos"><img src="logo-divine-engineers.png" alt="Divine Engineers logo" width="185" height="240"><img src="logo-fll-challenge.png" alt="FIRST LEGO League Challenge logo" width="432" height="240"><img src="logo-bioglow.png" alt="BIOGLOW season logo" width="420" height="240"></span></div></header>
+<div id="menu" hidden><a href="#result">Run result</a><a href="#runs">Saved runs</a><a href="#missions">Mission success</a><a href="#setup">Settings</a><a href="#team" id="mTeam">Team sign-in</a><button id="mClear">Clear sheet</button><span class="logos"><img src="logo-divine-engineers.png" alt="Divine Engineers logo" width="185" height="240"><img src="logo-fll-challenge.png" alt="FIRST LEGO League Challenge logo" width="432" height="240"><img src="logo-bioglow.png" alt="BIOGLOW season logo" width="420" height="240"></span></div></header>
 
 <style>
 main{padding-block:20px 60px}
@@ -112,13 +112,26 @@ main{padding-block:20px 60px}
 
 <section id="v-result" hidden><div class="res"><div><h2 id="rName">Run result</h2><div class="big num" id="rBig">0</div><p style="margin-bottom:16px">points scored in this run</p><div id="rBars"></div><div class="row" style="margin-top:8px"><button class="go" id="save2">Save run</button><button id="clear">Clear sheet</button></div></div><div><h3 style="margin-bottom:12px">Mission by mission</h3><div class="mini" id="rMini"></div></div></div></section>
 
+<section id="v-team" hidden><div class="tm">
+<p data-s="load">Connecting.</p>
+<p data-s="off">Team sign-in needs the internet. You can still score, and runs save on this device. Reload the page when you are online.</p>
+<div data-s="out" class="two"><form id="fIn"><h2>Sign in</h2><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><div class="row"><button class="go">Sign in</button><button type="button" id="fgt">Forgot password</button></div></form>
+<form id="fReg"><h2>Register</h2><p class="muted">For coaches and parents. Kids can score on a device where a coach is signed in.</p><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password, 8 characters or more<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><label>Team number<input name="team" inputmode="numeric" maxlength="6" autocomplete="off" required></label><button class="go">Register</button><p class="muted">The first person to register a team is its head coach and approves everyone else. Your team’s coaches can see your email.</p></form></div>
+<div data-s="verify"><h2>Confirm your email</h2><p>We sent a link to <strong class="tmMail"></strong>. Open it, then come back here. It can take a few minutes, so check the spam folder too.</p><div class="row"><button class="go" id="vDone">I confirmed it</button><button id="vAgain">Send the email again</button></div></div>
+<form id="fPick" data-s="pick"><h2>Join your team</h2><label>Team number<input name="team" inputmode="numeric" maxlength="6" autocomplete="off" required></label><button class="go">Join</button></form>
+<div data-s="wait"><h2>Waiting for your coach</h2><p>A coach of team <strong class="tmNo"></strong> has to approve you under Team. This page opens by itself when they do. Until then you can score, and runs save on this device.</p></div>
+<div data-s="retry"><h2>Not connected</h2><button class="go" id="tmRetry">Try again</button></div>
+<div data-s="in"><h2>Team <span class="tmNo"></span></h2><p><strong class="tmMail"></strong>, <span id="tmRole"></span>. Runs, run groups and pictures are shared with your team.</p><div id="tmCoach"><h2 style="margin-top:20px">People</h2><div id="tmList"></div></div><button id="tmLeave" style="margin-top:20px">Leave team</button></div>
+<p id="tmMsg" role="status"></p><button id="tmOut" hidden>Sign out</button></div></section>
+<style>.tm{max-width:900px}.tm form{display:grid;gap:14px;align-content:start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}.tm form[hidden]{display:none}.tm form button{justify-self:start}#tmMsg{min-height:1.5em;margin-block:14px;font-weight:700}.mem{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.mem strong{overflow-wrap:anywhere}</style>
+
 <section id="v-setup" hidden><div class="two"><div><h2>Runs and missions</h2><p class="muted">Each run is a group of missions in the full match. The scoring screen follows this order.</p><div class="gp" id="grpL"></div><p class="muted" id="grpRest" style="margin-bottom:12px"></p><button class="go" id="grpAdd">Add a run</button></div>
 <div class="opts"><h2>Scoring screen</h2>
 <label for="type">What are you scoring?<select id="type"></select></label>
 <div><button id="planBtn" aria-expanded="false" aria-controls="plan">Choose missions</button><div id="plan" hidden style="margin-top:12px"><strong id="planT"></strong><p class="muted">Only the ticked missions show, and they set the points this run can earn.</p><div class="row" id="planL" style="margin-top:8px"></div></div></div>
 <div class="setup" style="margin:0"><label for="who">Scored by (initials)<input id="who" maxlength="12" autocomplete="off" placeholder="Optional"></label><label for="note">Run note<input id="note" maxlength="140" autocomplete="off" placeholder="New attachment"></label></div>
 <div id="prefs" style="display:grid;gap:16px"></div>
-<div><h2>Mission pictures</h2><p class="muted" id="picN"></p><p class="muted" style="margin-bottom:10px">Load a picture file, or your own photos named by mission, such as M01.jpg. They stay on this device and are not uploaded.</p><div class="row"><button id="picBtn">Load pictures</button><button id="picOff" hidden>Use the drawings</button></div><input type="file" id="picIn" accept="image/*,.json,application/json" multiple hidden></div>
+<div><h2>Mission pictures</h2><p class="muted" id="picN"></p><p class="muted" style="margin-bottom:10px">Load a picture file, or your own photos named by mission, such as M01.jpg. A signed-in coach shares them with the team. Otherwise they stay on this device.</p><div class="row"><button id="picBtn">Load pictures</button><button id="picOff" hidden>Use the drawings</button></div><input type="file" id="picIn" accept="image/*,.json,application/json" multiple hidden></div>
 <div><button id="orderReset">Reset mission order</button></div></div></div></section>
 
 <style>
@@ -187,12 +200,12 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const monthOf=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 
 // ---- state
-let plans=LS.get('de-plans',{}), orders=LS.get('de-orders',{'Full match':['M01','M03','M02','M09','M08','M05','M13','M11','M07','M10','M12','PT','M06','M15','EI','M04','M14']}), mine=LS.get('de-mine',{}), S={type:'Full match',a:{...DEF},edit:null}, db=null, mode='loading';
+let plans=LS.get('de-plans',{}), orders=LS.get('de-orders',{}), mine=LS.get('de-mine',{}), S={type:'Full match',a:{...DEF},edit:null}, db=null, mode='loading';
 const team=new Map(), device=new Map();
 const FULL='Full match';
 // groups: [{id,n,ids}], each mission in one group at most
 const normGroups=x=>{const seen=new Set();return(Array.isArray(x)?x:[]).slice(0,12).filter(g=>g&&typeof g==='object').map((g,k)=>({id:/^[a-z0-9]{1,12}$/.test(g.id)?g.id:'g'+k,n:String(g.n||'Group').slice(0,24),ids:(Array.isArray(g.ids)?g.ids:[]).filter(i=>ALL.includes(i)&&!seen.has(i)&&seen.add(i))}))};
-let groups=normGroups(LS.get('de-groups',[{id:'run0',n:'Run 1',ids:['M01','M03','M02']},{id:'g0',n:'Run 0',ids:['M09','M08']},{id:'g2',n:'Run 2',ids:['M05']},{id:'g3',n:'Run 3',ids:['M13','M11','M07','M10']},{id:'g4',n:'Run 4',ids:['M12']},{id:'g5',n:'Run 5',ids:['PT','M06','M15']}]));
+let groups=normGroups(LS.get('de-groups',[]));
 const norm=(id,d,src,month)=>{if(!d||!Number.isFinite(d.ts))return null;
  const ids=Array.isArray(d.ids)?ALL.filter(i=>d.ids.includes(i)):[];if(!ids.length)return null;
  const a=clean(d.a),{p,s}=scoreOf(a,ids);
@@ -370,17 +383,19 @@ function setPic(id,src,ar,own,credit){const t=tileOf[id];if(!t)return;const c=$(
  const im=(k,alt)=>{const e=E('img',k+(own?' art':''));e.src=src;e.alt=alt;e.draggable=false;return e};
  t.classList.add('haspic');t.dataset.ar=ar;t.querySelector('.info').prepend(im('pic',''));if(id[0]==='M')t.querySelector('.lv').prepend(im('bigp',''));
  c.querySelector('.hd').after(im('ph',BY[id].n+(own?' drawing':' picture')));if(credit)c.append(E('p','cr',credit))}
-function showPics(){const m=LS.get('de-pics',null)||{};let n=0;for(const i of ITEMS){const v=m[i.id];if(v&&PICOK.test(v.s)){n++;setPic(i.id,v.s,v.r>.2&&v.r<5?v.r:1,false,typeof v.c==='string'?v.c.slice(0,140):'')}else setPic(i.id,'data:image/svg+xml,'+encodeURIComponent(ART[i.id]),1,true,'')}
- $('picOff').hidden=!n;$('picN').textContent=n?`${n} loaded ${n===1?'picture shows':'pictures show'} on this device.`:'Showing the app’s own drawings.';fitBoard()}
+function showPics(){const draw=LS.get('de-draw',0),m=draw?{}:{...teamPics,...(LS.get('de-pics',null)||{})};let n=0;for(const i of ITEMS){const v=m[i.id];if(v&&PICOK.test(v.s)){n++;setPic(i.id,v.s,v.r>.2&&v.r<5?v.r:1,false,typeof v.c==='string'?v.c.slice(0,140):'')}else setPic(i.id,'data:image/svg+xml,'+encodeURIComponent(ART[i.id]),1,true,'')}
+ $('picOff').hidden=!n&&!(draw&&Object.keys(teamPics).length);$('picOff').textContent=n?'Use the drawings':'Use the team pictures';$('picN').textContent=n?`${n} loaded ${n===1?'picture shows':'pictures show'} on this device.`:'Showing the app’s own drawings.';fitBoard()}
 const idIn=n=>{const m=/(?:^|[^a-z0-9])m[ _-]?0?(\d{1,2})(?!\d)/i.exec(n);const id=m&&'M'+m[1].padStart(2,'0');return tileOf[id]?id:null};
 async function shrink(f){const b=await createImageBitmap(f),k=Math.min(1,440/Math.max(b.width,b.height)),c=E('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return{s:c.toDataURL('image/jpeg',.85),r:c.width/c.height}}
-$('picIn').onchange=async()=>{const m=LS.get('de-pics',null)||{},bad=[];let n=0;
- for(const f of $('picIn').files)try{if(/\.json$/i.test(f.name)){const j=JSON.parse(await f.text());for(const[k,v]of Object.entries(j.pictures||{}))if(tileOf[k]&&typeof v?.webp==='string'&&PICOK.test('data:image/webp;base64,'+v.webp)){m[k]={s:'data:image/webp;base64,'+v.webp,r:v.w/v.h,c:j.credit};n++}}
+$('picIn').onchange=async()=>{const team_=mode==='team'&&me?.role==='coach',m=team_?{}:LS.get('de-pics',null)||{},bad=[];let n=0,more='';
+ for(const f of $('picIn').files)try{if(/\.json$/i.test(f.name)){const j=JSON.parse(await f.text());for(const[k,v]of Object.entries(j.pictures||{}))if(tileOf[k]&&typeof v?.webp==='string'&&PICOK.test('data:image/webp;base64,'+v.webp)){m[k]={s:'data:image/webp;base64,'+v.webp,r:v.w/v.h,c:j.credit};n++}
+    if(j.plan&&(!me||me.team===j.team)){groups=normGroups(j.plan.g);orders[FULL]=j.plan.o.map(String);paint();sharePlan(FULL);more+=' Run groups set.'}
+    if(Array.isArray(j.runs)&&(!me||me.team===j.team)){const l=j.runs.map(x=>x&&/^[a-z0-9]{8,40}$/.test(x.id)?norm(x.id,x,'device'):null).filter(r=>r&&!team.has(r.id));for(const r of l)device.set(r.id,r);saveDevice();const c=mode==='team'?await push(l):l.length;more+=` ${c} saved ${c===1?'run':'runs'} added.`}}
   else{const id=idIn(f.name);if(!id){bad.push(f.name);continue}m[id]=await shrink(f);n++}}catch{bad.push(f.name)}
- $('picIn').value='';const ok=!n||LS.set('de-pics',m);showPics();
- toast(!ok?'These pictures are too large to keep on this device.':n?`Loaded ${n} ${n===1?'picture':'pictures'} on this device.`+(bad.length?` Skipped ${bad.length}.`:''):'No pictures loaded. Put the mission number in each file name, such as M01.jpg.')};
+ $('picIn').value='';let ok=true;if(n){LS.set('de-draw',0);if(team_)try{for(const[k,v]of Object.entries(m)){await quick(db.doc('pics/'+k).set(v));teamPics[k]=v}}catch(e){ok=false}else ok=LS.set('de-pics',m)}showPics();
+ toast(!ok?'The pictures could not be saved.'+more:n?`Loaded ${n} ${n===1?'picture':'pictures'} ${team_?'for your team':'on this device'}.`+more+(bad.length?` Skipped ${bad.length}.`:''):'No pictures loaded. Put the mission number in each file name, such as M01.jpg.')};
 $('picBtn').onclick=()=>$('picIn').click();
-$('picOff').onclick=()=>{const old=LS.get('de-pics',null);LS.set('de-pics',null);showPics();toast('Back to the app’s drawings.','Undo',()=>{LS.set('de-pics',old);showPics()})};
+$('picOff').onclick=()=>{LS.set('de-draw',LS.get('de-draw',0)?0:1);showPics()};
 function setLayout(L){const t=S.type,vis=L.flatMap(x=>x.ids),q=vis.slice();orders[t]=orderOf(t).map(i=>vis.includes(i)?q.shift():i);
  if(L[0].g!==null)groups=groups.map(g=>({...g,ids:[...g.ids.filter(i=>!vis.includes(i)),...L.find(x=>x.g===g.id).ids]}));paint();sharePlan(t)}
 const snapPlan=()=>{const t=S.type,o=orders[t],g=groups;return()=>{if(o)orders[t]=o;else delete orders[t];if(t===FULL)groups=g;paint();sharePlan(t)}};
@@ -436,10 +451,10 @@ function load(d){S.type=TYPES.includes(d?.type)?d.type:'Full match';S.a=clean(d?
 
 // ---- saving
 const col=m=>db.collection(`months/${m}/runs`);const months=new Set();
-async function put(r){const m=r.month||monthOf(r.ts);if(!months.has(m)){await db.doc('months/'+m).set({m});months.add(m);watch(m)}
- const w=()=>col(m).doc(r.id).set(pack(r));try{await w()}catch(e){if(e?.code!=='unavailable')throw e;await new Promise(f=>setTimeout(f,600+Math.random()*800));await w()}
+async function put(r){const m=r.month||monthOf(r.ts);if(!months.has(m)){await quick(db.doc('months/'+m).set({m}));months.add(m);need()}
+ const w=()=>col(m).doc(r.id).set(pack(r));try{await quick(w())}catch(e){if(e?.code!=='unavailable')throw e;await new Promise(f=>setTimeout(f,600+Math.random()*800));await quick(w())}
  team.set(r.id,{...r,src:'team',month:m,q:0})}
-function refused(e){if(e?.code==='invalid_argument'){mode='read';banner()}return e?.code==='quota_exceeded'?'The team log is full.':'The team log could not be reached.'}
+function refused(e){if(e?.code==='permission-denied'){mode='read';banner()}return e?.code==='resource-exhausted'?'The team log has reached today’s free limit.':'The team log could not be reached.'}
 let busy=false;
 async function save(){if(busy)return;busy=true;for(const b of['save1','save2'])$(b).disabled=true;
  const ed=S.edit,r=norm(ed?.id||newId(),{ts:ed?.ts||Date.now(),t:S.type,w:$('who').value.trim(),n:$('note').value.trim(),ids:plan(),a:S.a,g:ed?ed.g:S.type===FULL?groups:[]},ed?.src||'team',ed?.month);
@@ -453,7 +468,7 @@ async function save(){if(busy)return;busy=true;for(const b of['save1','save2'])$
  finally{busy=false;for(const b of['save1','save2'])$(b).disabled=false;if(msg)toast(msg)}}
 $('save1').onclick=$('save2').onclick=save;
 async function push(list){let ok=0;for(const r of list){try{await put({...r,month:undefined});device.delete(r.id);ok++}catch(e){refused(e);break}}saveDevice();dirty();banner();return ok}
-async function removeRun(r){try{if(r.src==='team'){await col(r.month).doc(r.id).delete();team.delete(r.id)}else{device.delete(r.id);saveDevice()}
+async function removeRun(r){try{if(r.src==='team'){await quick(col(r.month).doc(r.id).delete());team.delete(r.id)}else{device.delete(r.id);saveDevice()}
   dirty();toast(`Deleted a ${r.s}-point run.`,'Undo',async()=>{try{if(r.src==='team')await put(r);else{device.set(r.id,r);saveDevice()}dirty()}catch(e){toast(refused(e)+' The run was not restored.')}})}
  catch(e){toast(refused(e)+' Nothing was deleted.')}}
 
@@ -461,7 +476,7 @@ async function removeRun(r){try{if(r.src==='team'){await col(r.month).doc(r.id).
 let page=0;const PER=25;let cache=null;
 const runs=()=>cache||=[...team.values(),...[...device.values()].filter(r=>!team.has(r.id))].sort((a,b)=>b.ts-a.ts);
 let dq;function dirty(){cache=null;if(dq)return;dq=requestAnimationFrame(()=>{dq=0;show()})}
-function show(){const v=view();if(v==='runs')list();if(v==='missions')missions()}
+function show(){need();const v=view();if(v==='runs')list();if(v==='missions')missions()}
 const sum=(r,g)=>g.ids.reduce((s,i)=>s+r.p[i],0);
 function list(){const t=$('fType').value,q=$('fQ').value.trim().toLowerCase(),o=$('fSort').value;
  const base=runs().filter(r=>!t||r.t===t);let l=q?base.filter(r=>(r.n+' '+r.w+' '+r.t+' '+when(r.ts)).toLowerCase().includes(q)):base.slice();
@@ -469,7 +484,7 @@ function list(){const t=$('fType').value,q=$('fQ').value.trim().toLowerCase(),o=
  const last=base.slice(0,10),avg=x=>x.length?Math.round(x.reduce((s,r)=>s+r.s,0)/x.length):0;
  $('stats').replaceChildren(...[['Runs saved',base.length.toLocaleString()],['Best score',base.reduce((m,r)=>Math.max(m,r.s),0)],['Average, last 10',avg(last)],['Average, all',avg(base)]].map(([k,v])=>{const d=E('div');d.append(E('b','num',v),k);return d}));
  const pages=Math.max(1,Math.ceil(l.length/PER));page=Math.min(page,pages-1);
- if(!l.length){$('list').replaceChildren(E('p','empty',runs().length?'No runs match. Change the filter or search.':'No runs saved yet. Score one and it appears here.'));$('pager').replaceChildren();return}
+ if(!l.length){$('list').replaceChildren(E('p','empty',runs().length?'No runs match. Change the filter or search.':mode==='team'&&!got?'Loading the team log.':'No runs saved yet. Score one and it appears here.'));$('pager').replaceChildren();return}
  $('list').replaceChildren(...l.slice(page*PER,page*PER+PER).map(r=>{const d=E('details','run'),s=E('summary'),i=E('div'),z=E('div');
   i.append(E('strong','',r.t),E('div','muted',[when(r.ts),r.w,r.n,r.src==='device'?'on this device only':''].filter(Boolean).join(', ')));
   z.append(E('div','muted',`of ${r.m} (${pct(r.s,r.m)})`),bar(r.s,r.m));s.append(E('b','num',r.s),i,z);
@@ -516,15 +531,15 @@ $('tGo').onclick=()=>{try{actx||=new AudioContext();actx.resume().catch(()=>{})}
  if(T.end)T={left:leftNow(),end:0};else{const l=leftNow()||FULLT;beeped=l<=30000;T={left:l,end:Date.now()+l}}runTimer()};
 $('tReset').onclick=resetTimer;addEventListener('visibilitychange',paintTimer);
 // ---- views
-const VIEWS={result:'Run result',runs:'Saved runs',missions:'Mission success',setup:'Settings'};
+const VIEWS={result:'Run result',runs:'Saved runs',missions:'Mission success',setup:'Settings',team:'Team'};
 const view=()=>VIEWS[location.hash.slice(1)]?location.hash.slice(1):'score';let was='';
 function route(){const v=view();document.body.dataset.v=v;for(const x of['score',...Object.keys(VIEWS)])$('v-'+x).hidden=x!==v;$('vName').textContent=VIEWS[v]||'';for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');menu(false);if(v!==was){was=v;scrollTo(0,0)}if(v==='score')fitBoard();show()}
 addEventListener('hashchange',route);
 let late=false;
 function banner(){const b=$('banner');b.replaceChildren();const k=device.size;let m='';
  if(mode==='loading')m='Connecting to the team log. You can start scoring now.';
- if(mode==='local')m='You can score here. Runs save in this browser on this device only.';
- if(mode==='read')m='You can score here and see the team’s runs. Your own runs save on this device: ask a coach for edit access to add to the team log.';
+ if(mode==='local')m='Runs save on this device only. To share them with your team, sign in under Team.';
+ if(mode==='read')m='You can score here and see the team’s runs. Your own runs save on this device: ask a coach to check your access under Team.';
  if(mode==='team'&&late)m='The team log is slow to load, so the list may be out of date.';
  b.append(m);if(mode==='team'&&k){const x=E('button','',`Send ${k} ${k===1?'run':'runs'} from this device to the team log`);x.onclick=async()=>{x.disabled=true;const c=await push([...device.values()]);toast(`Sent ${c} runs to the team log.`)};b.append(' ',x)}
  b.hidden=!m&&!(mode==='team'&&k);sub(scoreOf(S.a,plan()).s)}
@@ -533,22 +548,75 @@ function banner(){const b=$('banner');b.replaceChildren();const k=device.size;le
 const LIM=1000, watching=new Set();
 function watch(m){if(watching.has(m))return;watching.add(m);let paged=false;
  const add=d=>{const r=norm(d.id,d.data(),'team',m);if(r)team.set(d.id,r)};
- col(m).orderBy('ts','desc').limit(LIM).onSnapshot(s=>{
+ col(m).orderBy('ts','desc').limit(LIM).onSnapshot(s=>{got=true;
   const oldest=s.size>=LIM?s.docs.at(-1).data().ts:-Infinity;
   for(const c of s.docChanges()){if(c.type!=='removed')add(c.doc);else if(!(c.doc.data().ts<=oldest))team.delete(c.doc.id)}
   dirty();if(s.size>=LIM&&!paged){paged=true;older(m,oldest,add)}
  },()=>{watching.delete(m);late=true;banner()})}
 async function older(m,ts,add){try{for(;;){const s=await col(m).where('ts','<=',ts).orderBy('ts','desc').limit(LIM).get();s.docs.forEach(add);dirty();const nx=s.docs.at(-1)?.data().ts;if(s.size<LIM||nx===ts)break;ts=nx}}catch{late=true;banner()}}
-async function connect(){const c=window.claude;if(!c?.use){mode='local';$('csvSave').hidden=false;$('csvSave').onclick=()=>{const t=table().map(r=>r.map(c=>'"'+c.replace(/"/g,'""')+'"').join(',')).join('\r\n'),a=E('a'),u=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.href=u;a.download='bioglow-runs.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};return banner()}
- const[d,u,dl]=await Promise.all([c.use('db').catch(()=>null),c.use('user').catch(()=>null),c.use('downloads').catch(()=>null)]);
- if(dl){$('csvSave').hidden=false;$('csvSave').onclick=async()=>{const t=table().map(r=>r.map(c=>'"'+c.replace(/"/g,'""')+'"').join(',')).join('\r\n');try{await dl.save({filename:'bioglow-runs.csv',data:'\ufeff'+t})}catch{toast('The file was not saved.')}}}
- if(!d){mode='local';return banner()}
- db=d;mode=(await u?.can('data.write'))===false?'read':'team';banner();
- if(mode==='team'){mine={};LS.set('de-mine',mine);early.forEach(sharePlan)}
+// ---- team accounts and the shared log: Firebase sign-in and database. The rules in Firebase decide who sees what
+const FB={apiKey:'AIzaSyCo8fYSDuiFmegFU2VynjrFsLgzLIkxPsc',authDomain:'divine-engineers-7c65c.firebaseapp.com',projectId:'divine-engineers-7c65c',appId:'1:587336974807:web:b2efde49a80f91ef6bcb92'};
+const SDK='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+let fs=null,auth=null,me=null,stopWait=null,stopMem=null,teamPics={},got=false;
+const lib=n=>new Promise((f,x)=>{const e=E('script');e.src=SDK+n+'-compat.js';e.onload=f;e.onerror=x;document.head.append(e)});
+const quick=p=>Promise.race([p,new Promise((_,x)=>setTimeout(()=>x({code:'slow'}),9000))]);
+const say=t=>{$('tmMsg').textContent=t||''};
+const WHY={'auth/email-already-in-use':'This email is already registered. Sign in instead, or use Forgot password.','auth/invalid-credential':'The email or password is not right.','auth/wrong-password':'The email or password is not right.','auth/user-not-found':'The email or password is not right.','auth/invalid-email':'Check the email address.','auth/weak-password':'Use a longer password, at least 8 characters.','auth/password-does-not-meet-requirements':'Use a longer password, at least 8 characters.','auth/too-many-requests':'Too many tries. Wait a few minutes and try again.','auth/network-request-failed':'No internet connection. Try again when you are online.','permission-denied':'That was not allowed. Ask your coach to check your access.','slow':'The connection is slow. Try again.','unavailable':'No connection to the team log. Try again when you are online.'};
+const why=e=>WHY[e?.code]||'Something went wrong. Try again.';
+function screen(s){for(const x of document.querySelectorAll('#v-team [data-s]'))x.hidden=!x.dataset.s.split(' ').includes(s);say('')}
+const busyForm=(id,fn)=>{const f=$(id);f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');if(b.disabled)return;b.disabled=true;say('One moment.');try{await fn(new FormData(f))}catch(x){say(why(x))}finally{b.disabled=false}}};
+const teamNo=v=>{const n=String(v||'').trim().replace(/^0+/,'');return/^[1-9]\d{0,5}$/.test(n)?n:null};
+const mail=()=>auth.currentUser.sendEmailVerification();
+busyForm('fIn',async d=>{await auth.signInWithEmailAndPassword(d.get('email').trim(),d.get('password'))});
+busyForm('fReg',async d=>{const n=teamNo(d.get('team'));if(!n)return say('Enter your team number, digits only.');if(d.get('password').length<8)return say(WHY['auth/weak-password']);
+ LS.set('de-reg',n);await auth.createUserWithEmailAndPassword(d.get('email').trim(),d.get('password'));try{await mail();}catch(x){say('Your account is ready, but the email was not sent. Press Send the email again.')}});
+busyForm('fPick',async d=>{const n=teamNo(d.get('team'));if(!n)return say('Enter your team number, digits only.');await join(n);await session(auth.currentUser)});
+$('fgt').onclick=async()=>{const m=$('fIn').elements.email.value.trim();if(!m)return say('Type your email above first, then press Forgot password.');try{await auth.sendPasswordResetEmail(m);say('If that email is registered, a reset link is on its way. Check the spam folder too.')}catch(x){say(why(x))}};
+$('vAgain').onclick=async()=>{try{await mail();say('Sent. Check the spam folder too.')}catch(x){say(why(x))}};
+$('vDone').onclick=()=>{say('Checking.');session(auth.currentUser,true)};
+$('tmOut').onclick=async()=>{for(const k of['de-groups','de-orders','de-plans','de-mine','de-in'])LS.set(k,undefined);try{await auth.signOut()}catch{}location.reload()};
+$('tmLeave').onclick=async()=>{const u=auth.currentUser;if(!confirm('Leave this team? A coach has to approve you to join again.'))return;try{await quick(fs.doc(`teams/${me.team}/members/${u.uid}`).delete());await quick(fs.doc('users/'+u.uid).delete());$('tmOut').click()}catch(x){say(why(x))}};
+async function join(n){const u=auth.currentUser,t=fs.doc('teams/'+n),m=fs.doc(`teams/${n}/members/${u.uid}`),ts=Date.now();
+ if(!(await quick(t.get())).exists){const b=fs.batch();b.set(t,{owner:u.uid,ts});b.set(m,{email:u.email,ok:true,role:'coach',ts});b.set(fs.doc('users/'+u.uid),{team:n});
+  try{return await quick(b.commit())}catch(x){if(x?.code!=='permission-denied')throw x;if(!(await quick(t.get())).exists)throw{code:'claimed'}}}
+ if(!(await quick(m.get())).exists)await quick(m.set({email:u.email,ok:false,role:'member',ts}));await quick(fs.doc('users/'+u.uid).set({team:n}))}
+WHY.claimed='This team has not been set up yet. Its head coach has to register first.';
+let turn=0;
+async function session(u,asked){const mine_=++turn;stopWait?.();stopWait=null;const local=s=>{mode='local';banner();screen(s)};
+ $('tmOut').hidden=!u;if(!u){LS.set('de-in',0);return local('out')}
+ LS.set('de-in',1);for(const x of document.querySelectorAll('.tmMail'))x.textContent=u.email;
+ try{
+  if(!u.emailVerified){await u.reload();if(auth.currentUser.emailVerified)await auth.currentUser.getIdToken(true);else{local('verify');if(asked)say('Not confirmed yet. Open the link in the email, then press this again.');return}}
+  let n=(await quick(fs.doc('users/'+u.uid).get())).data()?.team;
+  if(!n){const r=teamNo(LS.get('de-reg',''));if(!r)return local('pick');try{await join(r);n=r}catch(x){local('pick');$('fPick').elements.team.value=r;return say(why(x))}LS.set('de-reg','')}
+  const ref=fs.doc(`teams/${n}/members/${u.uid}`),m=(await quick(ref.get())).data();if(mine_!==turn)return;
+  for(const x of document.querySelectorAll('.tmNo'))x.textContent=n;
+  if(!m){local('pick');return say(`You are not in team ${n} now. Enter a team number to ask again.`)}
+  if(!m.ok){local('wait');stopWait=ref.onSnapshot(s=>{if(s.data()?.ok)session(u)},()=>{});return}
+  me={uid:u.uid,team:n,role:m.role};screen('in');$('tmCoach').hidden=m.role!=='coach';$('tmRole').textContent=m.role==='coach'?'Coach':'Member';openTeam()
+ }catch(x){if(mine_!==turn)return;local('retry');say(why(x))}}
+$('tmRetry').onclick=()=>{say('Connecting.');session(auth.currentUser)};
+async function openTeam(){const p=`teams/${me.team}/`;db={collection:c=>fs.collection(p+c),doc:d=>fs.doc(p+d)};
+ if(me.team!=='67453')document.querySelector('.title p').textContent='Team '+me.team;
+ mode='team';banner();mine={};LS.set('de-mine',mine);early.forEach(sharePlan);
  const timer=setTimeout(()=>{late=true;banner()},10000);
- db.collection('months').onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(timer);late=false}for(const x of s.docs)if(/^\d{4}-\d\d$/.test(x.id)){months.add(x.id);watch(x.id)}banner()},()=>{clearTimeout(timer);late=true;banner()});
+ db.collection('months').onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(timer);late=false}for(const x of s.docs)if(/^\d{4}-\d\d$/.test(x.id))months.add(x.id);if(!months.size)got=true;need();banner();dirty()},()=>{clearTimeout(timer);late=true;banner()});
  db.collection('plans').onSnapshot(s=>{for(const x of s.docs){const v=x.data();if(!TYPES.includes(v.t)||mine[v.t]||sharing[v.t])continue;if(Array.isArray(v.ids))plans[v.t]=v.ids.map(String);if(Array.isArray(v.o))orders[v.t]=v.o.map(String);if(v.t===FULL&&Array.isArray(v.g))groups=normGroups(v.g)}LS.set('de-groups',groups);LS.set('de-plans',plans);LS.set('de-orders',orders);paint()},()=>{});
- const wait=[...device.values()].filter(r=>r.q);if(mode==='team'&&wait.length)push(wait)}
+ if(me.role==='coach'){stopMem?.();stopMem=fs.collection(p+'members').onSnapshot(members,()=>{})}
+ db.collection('pics').get().then(s=>{for(const x of s.docs)teamPics[x.id]=x.data();showPics()}).catch(()=>{});
+ const wait=[...device.values()].filter(r=>r.q);if(wait.length)push(wait)}
+function members(s){const l=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.ok-b.ok||a.ts-b.ts),w=l.filter(x=>!x.ok).length;
+ $('mTeam').textContent=$('nTeam').textContent=w?`Team (${w} waiting)`:'Team';
+ $('tmList').replaceChildren(...l.map(x=>{const d=E('div','mem'),i=E('div'),r=E('div','row'),ref=fs.doc(`teams/${me.team}/members/${x.id}`);
+  i.append(E('strong','',x.email),E('div','muted',x.ok?(x.role==='coach'?'Coach':'Member')+(x.id===me.uid?', you':''):'Waiting for approval'));
+  const act=(t,f,c)=>{const b=E('button',c||'',t);b.setAttribute('aria-label',`${t}: ${x.email}`);b.onclick=async()=>{b.disabled=true;try{await quick(f());say('')}catch(e){say(e?.code==='permission-denied'?'The head coach cannot be changed or removed.':why(e));b.disabled=false}};r.append(b)};
+  if(x.id!==me.uid){if(!x.ok)act('Approve',()=>ref.update({ok:true}),'go');else act(x.role==='coach'?'Make member':'Make coach',()=>ref.update({role:x.role==='coach'?'member':'coach'}));act(x.ok?'Remove':'Decline',()=>ref.delete())}
+  d.append(i,r);return d}))}
+function need(){if(mode==='team'&&['runs','missions'].includes(view()))for(const m of months)watch(m)}
+async function connect(){mode=LS.get('de-in',0)?'loading':'local';banner();screen('load');
+ $('csvSave').hidden=false;$('csvSave').onclick=()=>{const t=table().map(r=>r.map(c=>'"'+c.replace(/"/g,'""')+'"').join(',')).join('\r\n'),a=E('a'),u=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.href=u;a.download='bioglow-runs.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+ try{await lib('app');await Promise.all([lib('auth'),lib('firestore')])}catch{mode='local';banner();screen('off');return}
+ firebase.initializeApp(FB);auth=firebase.auth();fs=firebase.firestore();fs.settings({ignoreUndefinedProperties:true,merge:true});auth.onAuthStateChanged(u=>session(u))}
 // ---- start
 const hot=window.claude?.hot;hot?.snapshot?.(()=>draft());
 load(LS.get('de-draft',null));usePrefs();showPics();

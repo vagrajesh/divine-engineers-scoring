@@ -8,6 +8,6 @@ A tap-to-score practice sheet for the FIRST LEGO League Challenge BIOGLOW robot 
 - Saved runs, averages and mission success rates
 - Works on phones, tablets and computers
 
-Runs are saved in the browser on each device. They are not sent anywhere or shared between devices.
+Without signing in, runs are saved only in the browser on each device. Coaches and parents can register with an email and team number to share runs, run groups and pictures with their approved team. Team data is stored in Google Firebase.
 
 This is an unofficial practice sheet. Confirm event scores with the official calculator. FIRST, FIRST LEGO League and BIOGLOW names and logos belong to FIRST and the LEGO Group.
