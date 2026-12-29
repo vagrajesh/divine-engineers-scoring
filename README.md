@@ -4,6 +4,7 @@ A tap-to-score practice sheet for the FIRST LEGO League Challenge BIOGLOW robot 
 
 - Every mission on one screen, with one-tap scoring
 - 2:30 match timer
+- Original drawings for every mission, with an option to load your own pictures on your device
 - Saved runs, averages and mission success rates
 - Works on phones, tablets and computers
 
