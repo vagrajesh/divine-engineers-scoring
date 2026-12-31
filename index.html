@@ -121,7 +121,7 @@ main{padding-block:20px 60px}
 <form id="fPick" data-s="pick"><h2>Join your team</h2><label>Team number<input name="team" inputmode="numeric" maxlength="6" autocomplete="off" required></label><button class="go">Join</button></form>
 <div data-s="wait"><h2>Waiting for your coach</h2><p>A coach of team <strong class="tmNo"></strong> has to approve you under Team. This page opens by itself when they do. Until then you can score, and runs save on this device.</p></div>
 <div data-s="retry"><h2>Not connected</h2><button class="go" id="tmRetry">Try again</button></div>
-<div data-s="in"><h2>Team <span class="tmNo"></span></h2><p><strong class="tmMail"></strong>, <span id="tmRole"></span>. Runs, run groups and pictures are shared with your team.</p><div id="tmCoach"><h2 style="margin-top:20px">People</h2><div id="tmList"></div></div><button id="tmLeave" style="margin-top:20px">Leave team</button></div>
+<div data-s="in"><h2>Team <span class="tmNo"></span></h2><p><strong class="tmMail"></strong>, <span id="tmRole"></span>. Runs, run groups and pictures are shared with your team.</p><div id="tmCoach"><h2 style="margin-top:20px">People</h2><div id="tmList"></div></div><form id="fMove" style="margin-top:20px"><h2>Wrong team number?</h2><p class="muted">This moves your runs, groups and pictures to the right number and frees up this one. It works while you are the only person in the team.</p><label>Right team number<input name="team" inputmode="numeric" maxlength="6" autocomplete="off" required></label><button>Change team number</button></form><button id="tmLeave" style="margin-top:20px">Leave team</button></div>
 <p id="tmMsg" role="status"></p><button id="tmOut" hidden>Sign out</button></div></section>
 <style>.tm{max-width:900px}.tm form{display:grid;gap:14px;align-content:start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}.tm form[hidden]{display:none}.tm form button{justify-self:start}#tmMsg{min-height:1.5em;margin-block:14px;font-weight:700}.mem{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.mem strong{overflow-wrap:anywhere}</style>
 
@@ -579,6 +579,18 @@ $('vAgain').onclick=async()=>{try{await mail();say('Sent. Check the spam folder 
 $('vDone').onclick=()=>{say('Checking.');session(auth.currentUser,true)};
 $('tmOut').onclick=async()=>{for(const k of['de-groups','de-orders','de-plans','de-mine','de-in'])LS.set(k,undefined);try{await auth.signOut()}catch{}location.reload()};
 $('tmLeave').onclick=async()=>{const u=auth.currentUser;if(!confirm('Leave this team? A coach has to approve you to join again.'))return;try{await quick(fs.doc(`teams/${me.team}/members/${u.uid}`).delete());await quick(fs.doc('users/'+u.uid).delete());$('tmOut').click()}catch(x){say(why(x))}};
+// move a whole team to another number: copy everything, check the copy, and only then clear the old number
+busyForm('fMove',async d=>{const n=teamNo(d.get('team')),old=me.team,u=auth.currentUser,A=`teams/${old}/`,B=`teams/${n}/`;if(!n||n===old)return say('Enter the right team number, digits only.');
+ if((await quick(fs.collection(A+'members').get())).size>1)return say('Remove the other people first. They can register again with the new number.');
+ if((await quick(fs.doc('teams/'+n).get())).exists)return say(`Team ${n} already has a head coach, so nothing was moved.`);
+ const all=async()=>{const o=[];for(const c of['plans','pics','months'])for(const x of(await quick(fs.collection(A+c).get())).docs){o.push([`${c}/${x.id}`,x.data()]);if(c==='months')for(const r of(await quick(fs.collection(`${A}months/${x.id}/runs`).get())).docs)o.push([`months/${x.id}/runs/${r.id}`,r.data()])}return o};
+ const docs=await all();if(!confirm(`Move everything from team ${old} to team ${n}?`))return say('');
+ try{await join(n)}catch(x){return say(why(x))}
+ say('Moving. Keep this page open.');
+ try{for(const[p,v]of docs)await quick(fs.doc(B+p).set(v));for(const[p]of docs)if(!(await quick(fs.doc(B+p).get())).exists)throw{code:'slow'}}
+ catch(x){await quick(fs.doc('users/'+u.uid).set({team:old})).catch(()=>{});return say('The move did not finish. Your runs are still under the old number.')}
+ try{for(const[p]of[...docs].reverse())await quick(fs.doc(A+p).delete());const b=fs.batch();b.delete(fs.doc(`${A}members/${u.uid}`));b.delete(fs.doc('teams/'+old));await quick(b.commit())}catch(x){say(`Moved to team ${n}, but team ${old} was not cleared.`)}
+ for(const k of['de-groups','de-orders','de-plans'])LS.set(k,undefined);location.reload()});
 async function join(n){const u=auth.currentUser,t=fs.doc('teams/'+n),m=fs.doc(`teams/${n}/members/${u.uid}`),ts=Date.now();
  if(!(await quick(t.get())).exists){const b=fs.batch();b.set(t,{owner:u.uid,ts});b.set(m,{email:u.email,ok:true,role:'coach',ts});b.set(fs.doc('users/'+u.uid),{team:n});
   try{return await quick(b.commit())}catch(x){if(x?.code!=='permission-denied')throw x;if(!(await quick(t.get())).exists)throw{code:'claimed'}}}
@@ -596,7 +608,7 @@ async function session(u,asked){const mine_=++turn;stopWait?.();stopWait=null;co
   for(const x of document.querySelectorAll('.tmNo'))x.textContent=n;
   if(!m){local('pick');return say(`You are not in team ${n} now. Enter a team number to ask again.`)}
   if(!m.ok){local('wait');stopWait=ref.onSnapshot(s=>{if(s.data()?.ok)session(u)},()=>{});return}
-  me={uid:u.uid,team:n,role:m.role};screen('in');$('tmCoach').hidden=m.role!=='coach';$('tmRole').textContent=m.role==='coach'?'Coach':'Member';openTeam()
+  me={uid:u.uid,team:n,role:m.role};screen('in');$('tmCoach').hidden=m.role!=='coach';$('fMove').hidden=true;quick(fs.doc('teams/'+n).get()).then(t=>{$('fMove').hidden=t.data()?.owner!==u.uid;$('tmLeave').hidden=!$('fMove').hidden}).catch(()=>{});$('tmRole').textContent=m.role==='coach'?'Coach':'Member';openTeam()
  }catch(x){if(mine_!==turn)return;local('retry');say(why(x))}}
 $('tmRetry').onclick=()=>{say('Connecting.');session(auth.currentUser)};
 async function openTeam(){const p=`teams/${me.team}/`;db={collection:c=>fs.collection(p+c),doc:d=>fs.doc(p+d)};
