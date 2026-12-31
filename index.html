@@ -102,7 +102,7 @@ main{padding-block:20px 60px}
 .res button:not(.go){background:transparent;color:#fff;border-color:#ffffff66}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px 28px;align-items:start}.two h2{margin-bottom:4px}
 .gp{display:grid;gap:10px;margin-block:12px}.gp>div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}.gp .nm{flex:1 1 110px;font-weight:700}.gp .sq{width:46px;padding:0;display:grid;place-items:center}.gp .has{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.has span{--edge:light-dark(hsl(var(--h) 50% 42%),hsl(var(--h) 60% 66%));background:light-dark(hsl(var(--h) 80% 91%),hsl(var(--h) 42% 18%));border:2px solid var(--edge);border-radius:8px;padding:1px 8px;font-weight:700;font-size:15px}.gp .ed{margin-top:10px;padding-top:10px;border-top:1.5px solid var(--line)}
-.chip[aria-pressed=true]{background:var(--lime);color:var(--dark);border-color:#4d6a08}.chip[aria-pressed=true]::before{content:"✓ "}
+.chip[aria-pressed=true]{background:var(--lime);color:var(--dark);border-color:#4d6a08}.chip[aria-pressed=true]::before{content:"✓ "}#planL button[aria-pressed=true]{background:var(--lime);color:var(--dark);border:2px solid #4d6a08}#planL button[aria-pressed=true]::before{content:"✓ "}#planL button[aria-pressed=false]{background:none;border:2px dashed var(--edge2,currentColor);opacity:.72}
 .opts{background:var(--lilac);border-radius:18px;padding:18px;display:grid;gap:16px}fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0 0 6px}fieldset .seg{margin:0}.opts button{border-color:light-dark(#8f78a5,#7a6390)}
 </style>
 <main class="in">
@@ -128,7 +128,7 @@ main{padding-block:20px 60px}
 <section id="v-setup" hidden><div class="two"><div><h2>Runs and missions</h2><p class="muted">Each run is a group of missions in the full match. The scoring screen follows this order.</p><div class="gp" id="grpL"></div><p class="muted" id="grpRest" style="margin-bottom:12px"></p><button class="go" id="grpAdd">Add a run</button></div>
 <div class="opts"><h2>Scoring screen</h2>
 <label for="type">What are you scoring?<select id="type"></select></label>
-<div><button id="planBtn" aria-expanded="false" aria-controls="plan">Choose missions</button><div id="plan" hidden style="margin-top:12px"><strong id="planT"></strong><p class="muted">Only the ticked missions show, and they set the points this run can earn.</p><div class="row" id="planL" style="margin-top:8px"></div></div></div>
+<div><button id="planBtn" aria-expanded="false" aria-controls="plan">Choose missions</button><div id="plan" hidden style="margin-top:12px"><strong id="planT"></strong><p class="muted">Tap a mission to turn it on or off. Green with a tick is on. Only those missions show on the scoring screen.</p><div class="row" id="planL" style="margin-top:8px"></div></div></div>
 <div class="setup" style="margin:0"><label for="who">Scored by (initials)<input id="who" maxlength="12" autocomplete="off" placeholder="Optional"></label><label for="note">Run note<input id="note" maxlength="140" autocomplete="off" placeholder="New attachment"></label></div>
 <div id="prefs" style="display:grid;gap:16px"></div>
 <div><h2>Mission pictures</h2><p class="muted" id="picN"></p><p class="muted" style="margin-bottom:10px">Load a picture file, or your own photos named by mission, such as M01.jpg. A signed-in coach shares them with the team. Otherwise they stay on this device.</p><div class="row"><button id="picBtn">Load pictures</button><button id="picOff" hidden>Use the drawings</button></div><input type="file" id="picIn" accept="image/*,.json,application/json" multiple hidden></div>
@@ -320,7 +320,7 @@ function paint(){
  const line=i=>{const d=E('div');d.append(E('span','',(i[0]==='M'?i+' ':'')+BY[i].n),bar(p[i],BY[i].max),E('span','num',`${p[i]} / ${BY[i].max}`));return d};
  $('rMini').replaceChildren(...layout().filter(x=>x.ids.length).flatMap(x=>{if(x.g===null)return x.ids.map(line);const v=x.ids.reduce((t,i)=>t+p[i],0),z=maxOf(x.ids),d=E('div','gt');d.append(E('span','',nameOf(x.g)),bar(v,z),E('span','num',`${v} / ${z}`));return[d,...x.ids.map(line)]}));
  for(const b of $('planL').children)b.setAttribute('aria-pressed',ids.includes(b.dataset.p));
- $('planT').textContent=`Missions in ${S.type}: ${m} points possible`;
+ $('planT').textContent=`Missions in ${S.type}: ${ids.length} of ${ALL.length} on, ${m} points possible`;
  if(!drag)fitBoard();
  $('mClear').textContent=$('clear').textContent=S.edit?'Cancel editing':'Clear sheet';
  $('clear1').textContent=S.edit?'Cancel':'Clear';$('clear1').setAttribute('aria-label',S.edit?'Cancel editing':'Clear sheet');
