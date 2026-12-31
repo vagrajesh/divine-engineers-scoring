@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Divine Engineers BIOGLOW scoring</title>
-<meta name="description" content="A tap-to-score sheet for the FIRST LEGO League Challenge BIOGLOW robot game. Every mission is a tile on one screen, grouped by run; each tile has its own one-tap buttons such as 1, 2 and Full, times the 2:30 match, sees the total out of 530 and saves it to a run log with averages and mission success rates. Runs, text size and contrast are in Settings. Also called FLL score calculator, scoresheet or run tracker.">
+<meta name="description" content="A tap-to-score sheet for the FIRST LEGO League Challenge BIOGLOW robot game. Every mission is a tile on one screen, grouped by run; each tile has its own one-tap buttons such as 1, 2 and Full, times the 2:30 match, sees the total out of 530 and saves it to a score log with averages and mission success rates. Runs, text size and contrast are in Settings. Also called FLL score calculator, scoresheet or run tracker.">
 <link rel="icon" href="logo-divine-engineers.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
@@ -51,9 +51,9 @@ nav a[aria-current]{background:#ffffff26;box-shadow:inset 0 -3px var(--lime)}
 @media(max-width:1099px){#tot{flex:1}}@media(max-width:900px){#tot{gap:8px}}
 </style>
 <header class="title"><div class="in"><span class="logos"><img src="logo-divine-engineers.png" alt="Divine Engineers logo" width="185" height="240"><img src="logo-fll-challenge.png" alt="FIRST LEGO League Challenge logo" width="432" height="240"><img src="logo-bioglow.png" alt="BIOGLOW season logo" width="420" height="240"></span><div style="flex:1 1 220px"><h1 id="vName">Settings</h1><p>Divine Engineers, team 67453</p></div>
-<nav aria-label="Views"><a href="#score" class="go">Back to scoring</a><a href="#result">Run result</a><a href="#runs">Saved runs</a><a href="#missions">Mission success</a><a href="#setup">Settings</a><a href="#team" id="nTeam">Team</a></nav></div></header>
-<header class="top" id="top"><button id="tot" aria-label="Open run result"><b class="num" id="tScore">0</b><span><strong id="tOf"></strong><small id="tSub"></small><span class="bar" style="display:block"><i id="tBar"></i></span></span></button><span class="logos"><img src="logo-divine-engineers.png" alt="Divine Engineers logo" width="185" height="240"><img src="logo-fll-challenge.png" alt="FIRST LEGO League Challenge logo" width="432" height="240"><img src="logo-bioglow.png" alt="BIOGLOW season logo" width="420" height="240"></span><svg id="art" viewBox="0 0 210 66" aria-hidden="true"><defs><linearGradient id="cap" x2="0" y2="1"><stop stop-color="#e58cff"/><stop offset="1" stop-color="#8a3fd1"/></linearGradient><linearGradient id="cp2" x2="0" y2="1"><stop stop-color="#6ff0dd"/><stop offset="1" stop-color="#1c9c93"/></linearGradient><radialGradient id="gl"><stop stop-color="#bbe34d" stop-opacity=".55"/><stop offset="1" stop-color="#bbe34d" stop-opacity="0"/></radialGradient></defs><ellipse cx="86" cy="44" rx="80" ry="34" fill="url(#gl)"/><path d="M0 66C10 40 22 30 34 26 28 40 24 52 22 66ZM150 66c4-22 18-34 34-38-8 12-12 26-12 38Z" fill="#0b3b45"/><path d="M61 66c3-12 3-20 1-30h13c-2 12-1 20 3 30Z" fill="#f5e6ff"/><path d="M36 38C38 18 54 8 69 8s31 10 33 30c-20 7-46 7-66 0Z" fill="url(#cap)"/><g fill="#ffe9ff"><circle cx="55" cy="24" r="4"/><circle cx="72" cy="17" r="3.4"/><circle cx="85" cy="28" r="4.4"/></g><path d="M116 66c2-8 2-13 1-20h9c-1 8 0 13 2 20Z" fill="#e0fffa"/><path d="M99 47c1-13 11-20 22-20s21 7 22 20c-13 5-31 5-44 0Z" fill="url(#cp2)"/><g fill="#eafffb"><circle cx="113" cy="38" r="2.8"/><circle cx="127" cy="35" r="3.2"/></g><g fill="#d9f77e"><circle cx="26" cy="16" r="2"/><circle cx="110" cy="13" r="2.4"/><circle cx="150" cy="22" r="1.8"/><circle cx="176" cy="12" r="2.2"/><circle cx="12" cy="34" r="1.6"/></g></svg><div class="clock" id="clock" role="group" aria-label="Match timer"><b class="num" id="tTime" role="timer">2:30</b><button id="tGo">Start</button><button id="tReset">Reset</button></div><button id="clear1" aria-label="Clear sheet">Clear</button><button class="go" id="save1">Save run</button><button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2h16M2 8h16M2 14h16"/></svg><span>Menu</span></button>
-<div id="menu" hidden><a href="#result">Run result</a><a href="#runs">Saved runs</a><a href="#missions">Mission success</a><a href="#setup">Settings</a><a href="#team" id="mTeam">Team sign-in</a><button id="mClear">Clear sheet</button><span class="logos"><img src="logo-divine-engineers.png" alt="Divine Engineers logo" width="185" height="240"><img src="logo-fll-challenge.png" alt="FIRST LEGO League Challenge logo" width="432" height="240"><img src="logo-bioglow.png" alt="BIOGLOW season logo" width="420" height="240"></span></div></header>
+<nav aria-label="Views"><a href="#score" class="go">Back to scoring</a><a href="#result">Score summary</a><a href="#runs">Saved scores</a><a href="#missions">Mission success</a><a href="#setup">Settings</a><a href="#team" id="nTeam">Team</a></nav></div></header>
+<header class="top" id="top"><button id="tot" aria-label="Open score summary"><b class="num" id="tScore">0</b><span><strong id="tOf"></strong><small id="tSub"></small><span class="bar" style="display:block"><i id="tBar"></i></span></span></button><span class="logos"><img src="logo-divine-engineers.png" alt="Divine Engineers logo" width="185" height="240"><img src="logo-fll-challenge.png" alt="FIRST LEGO League Challenge logo" width="432" height="240"><img src="logo-bioglow.png" alt="BIOGLOW season logo" width="420" height="240"></span><svg id="art" viewBox="0 0 210 66" aria-hidden="true"><defs><linearGradient id="cap" x2="0" y2="1"><stop stop-color="#e58cff"/><stop offset="1" stop-color="#8a3fd1"/></linearGradient><linearGradient id="cp2" x2="0" y2="1"><stop stop-color="#6ff0dd"/><stop offset="1" stop-color="#1c9c93"/></linearGradient><radialGradient id="gl"><stop stop-color="#bbe34d" stop-opacity=".55"/><stop offset="1" stop-color="#bbe34d" stop-opacity="0"/></radialGradient></defs><ellipse cx="86" cy="44" rx="80" ry="34" fill="url(#gl)"/><path d="M0 66C10 40 22 30 34 26 28 40 24 52 22 66ZM150 66c4-22 18-34 34-38-8 12-12 26-12 38Z" fill="#0b3b45"/><path d="M61 66c3-12 3-20 1-30h13c-2 12-1 20 3 30Z" fill="#f5e6ff"/><path d="M36 38C38 18 54 8 69 8s31 10 33 30c-20 7-46 7-66 0Z" fill="url(#cap)"/><g fill="#ffe9ff"><circle cx="55" cy="24" r="4"/><circle cx="72" cy="17" r="3.4"/><circle cx="85" cy="28" r="4.4"/></g><path d="M116 66c2-8 2-13 1-20h9c-1 8 0 13 2 20Z" fill="#e0fffa"/><path d="M99 47c1-13 11-20 22-20s21 7 22 20c-13 5-31 5-44 0Z" fill="url(#cp2)"/><g fill="#eafffb"><circle cx="113" cy="38" r="2.8"/><circle cx="127" cy="35" r="3.2"/></g><g fill="#d9f77e"><circle cx="26" cy="16" r="2"/><circle cx="110" cy="13" r="2.4"/><circle cx="150" cy="22" r="1.8"/><circle cx="176" cy="12" r="2.2"/><circle cx="12" cy="34" r="1.6"/></g></svg><div class="clock" id="clock" role="group" aria-label="Match timer"><b class="num" id="tTime" role="timer">2:30</b><button id="tGo">Start</button><button id="tReset">Reset timer</button></div><button id="clear1" aria-label="Clear score">Clear score</button><button class="go" id="save1">Save score</button><button id="helpBtn" aria-label="How it works" title="How it works">?</button><button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2h16M2 8h16M2 14h16"/></svg><span>Menu</span></button>
+<div id="menu" hidden><button id="mHelp">How it works</button><a href="#result">Score summary</a><a href="#runs">Saved scores</a><a href="#missions">Mission success</a><a href="#setup">Settings</a><a href="#team" id="mTeam">Team sign-in</a><button id="mClear">Clear score</button><span class="logos"><img src="logo-divine-engineers.png" alt="Divine Engineers logo" width="185" height="240"><img src="logo-fll-challenge.png" alt="FIRST LEGO League Challenge logo" width="432" height="240"><img src="logo-bioglow.png" alt="BIOGLOW season logo" width="420" height="240"></span></div></header>
 
 <style>
 main{padding-block:20px 60px}
@@ -106,31 +106,54 @@ main{padding-block:20px 60px}
 .chip[aria-pressed=true]{background:var(--lime);color:var(--dark);border-color:#4d6a08}.chip[aria-pressed=true]::before{content:"✓ "}#planL button[aria-pressed=true]{background:var(--lime);color:var(--dark);border:2px solid #4d6a08}#planL button[aria-pressed=true]::before{content:"✓ "}#planL button[aria-pressed=false]{background:none;border:2px dashed var(--edge2,currentColor);opacity:.72}
 .opts{background:var(--lilac);border-radius:18px;padding:18px;display:grid;gap:16px}fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0 0 6px}fieldset .seg{margin:0}.opts button{border-color:light-dark(#8f78a5,#7a6390)}
 </style>
+<div id="samp" role="status" hidden><span></span><button id="sampEnd">End sample</button></div>
+<dialog class="hp" id="welcome" aria-labelledby="wH"><div class="hh"><h2 id="wH">Score a BIOGLOW match in 3 steps</h2><p>A practice scorer for FIRST LEGO League teams.</p></div><div class="hb"><ol>
+<li><div class="dm" aria-hidden="true">2:30 <i>Start</i></div><div><h3>1. Start the timer</h3><p>It counts down the match and beeps near the end.</p></div></li>
+<li><div class="dm" aria-hidden="true"><i>1</i><i>2</i><i class="on">Full</i></div><div><h3>2. Tap what the robot did</h3><p>“Full” earns every point. Tap ⓘ to see a mission’s rules.</p></div></li>
+<li><div class="dm" aria-hidden="true"><i class="on">Save score</i></div><div><h3>3. Save the score</h3><p>Your history and weakest missions are in the Menu.</p></div></li></ol>
+<p class="tip"><strong>Why does it start at 50?</strong> You begin with all six precision tokens. Tap a token each time you lose one.</p>
+<div class="act"><button class="go" id="wGo">Start scoring</button><button id="wTry">Try a sample match</button><button id="wMore">Read the guide</button></div></div></dialog>
+<dialog class="hp" id="guide" aria-labelledby="gH"><div class="hh"><h2 id="gH">How it works</h2><p>Tap a question to open it.</p><button class="x" id="gX" aria-label="Close guide">✕</button></div><div class="hb">
+<details open><summary>How do I score a match?</summary><p>Press Start for the 2:30 timer. When the match ends, tap what the robot did on each mission. The total at the top updates as you go. Press Save score to keep it.</p></details>
+<details><summary>What do 1, 2, Part and Full mean?</summary><p>They are how much of the mission was done, with the points on each button. For example, on M06 “2” means two fragments are in the nest, for 20 points. “Full” earns everything.</p><p>Tap the same button again to undo it.</p></details>
+<details><summary>Where are the rules for a mission?</summary><p>Tap the mission’s name, or the ⓘ beside its number. You see a picture, each scoring condition and its points.</p></details>
+<details><summary>Why does the score start at 50?</summary><p>You begin with all six precision tokens. Six or five left are worth 50 points, four 35, three 25, two 15 and one 10. Tap a token when you lose it.</p></details>
+<details><summary>How do I group missions into runs?</summary><p>A run is one trip your robot makes from the launch area. Every team can set up its own.</p><p>1. Open Settings and press Add a run.<br>2. Type a name, such as Run 1.<br>3. Tap its missions in order, then press Done.<br>4. Do the same for Run 2, Run 3 and so on.</p><p><button id="gRuns">Set up my runs</button></p></details>
+<details><summary>Where are my saved scores?</summary><p>In the Menu. Saved scores lists every match, and you can edit or delete each one. Mission success shows which missions need practice.</p><p>Without signing in, scores stay in this browser on this device. Clearing the browser’s data deletes them, so download a copy under Saved scores now and then.</p></details>
+<details><summary>How do I share scores with my team?</summary><p>Press Menu, then Team sign-in. Register with your email and team number. The first person to register is the head coach and approves everyone else. After that, scores, runs and pictures are shared with your team.</p></details>
+<details><summary>Is this the official scorer?</summary><p>No. It is a practice tool made by a team. Confirm event scores with the official calculator.</p></details>
+<div class="act"><button class="go" id="gTry">Try a sample match</button><button id="gGo">Close</button></div></div></dialog>
 <main class="in">
 <p class="note" id="banner" role="status">Connecting to the team log.</p>
 
 <section id="v-score"><div id="board" role="group" aria-label="Missions"></div><div id="panel" role="dialog" aria-modal="true" aria-label="Mission details"><div id="cards"></div><div id="pnav"><button id="pFull">Full points</button><button id="pBack">Done</button></div></div></section>
 
-<section id="v-result" hidden><div class="res"><div><h2 id="rName">Run result</h2><div class="big num" id="rBig">0</div><p style="margin-bottom:16px">points scored in this run</p><div id="rBars"></div><div class="row" style="margin-top:8px"><button class="go" id="save2">Save run</button><button id="clear">Clear sheet</button></div></div><div><h3 style="margin-bottom:12px">Mission by mission</h3><div class="mini" id="rMini"></div></div></div></section>
+<section id="v-result" hidden><div class="res"><div><h2 id="rName">Score summary</h2><div class="big num" id="rBig">0</div><p style="margin-bottom:16px">points scored</p><div id="rBars"></div><div class="row" style="margin-top:8px"><button class="go" id="save2">Save score</button><button id="clear">Clear score</button></div></div><div><h3 style="margin-bottom:12px">Mission by mission</h3><div class="mini" id="rMini"></div></div></div></section>
 
 <section id="v-team" hidden><div class="tm">
 <p data-s="load">Connecting.</p>
-<p data-s="off">Team sign-in needs the internet. You can still score, and runs save on this device. Reload the page when you are online.</p>
+<p data-s="off">Team sign-in needs the internet. You can still score, and scores save on this device. Reload the page when you are online.</p>
 <div data-s="out" class="two"><form id="fIn"><h2>Sign in</h2><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><div class="row"><button class="go">Sign in</button><button type="button" id="fgt">Forgot password</button></div></form>
 <form id="fReg"><h2>Register</h2><p class="muted">For coaches and parents. Kids can score on a device where a coach is signed in.</p><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password, 8 characters or more<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><label>Team number<input name="team" inputmode="numeric" maxlength="6" autocomplete="off" required></label><button class="go">Register</button><p class="muted">The first person to register a team is its head coach and approves everyone else. Your team’s coaches can see your email.</p></form></div>
 <div data-s="verify"><h2>Confirm your email</h2><p>We sent a link to <strong class="tmMail"></strong>. Open it, then come back here. It can take a few minutes, so check the spam folder too.</p><div class="row"><button class="go" id="vDone">I confirmed it</button><button id="vAgain">Send the email again</button></div></div>
 <form id="fPick" data-s="pick"><h2>Join your team</h2><label>Team number<input name="team" inputmode="numeric" maxlength="6" autocomplete="off" required></label><button class="go">Join</button></form>
-<div data-s="wait"><h2>Waiting for your coach</h2><p>A coach of team <strong class="tmNo"></strong> has to approve you under Team. This page opens by itself when they do. Until then you can score, and runs save on this device.</p></div>
+<div data-s="wait"><h2>Waiting for your coach</h2><p>A coach of team <strong class="tmNo"></strong> has to approve you under Team. This page opens by itself when they do. Until then you can score, and scores save on this device.</p></div>
 <div data-s="retry"><h2>Not connected</h2><button class="go" id="tmRetry">Try again</button></div>
-<div data-s="in"><h2>Team <span class="tmNo"></span></h2><p><strong class="tmMail"></strong>, <span id="tmRole"></span>. Runs, run groups and pictures are shared with your team.</p><div id="tmCoach"><h2 style="margin-top:20px">People</h2><div id="tmList"></div></div><form id="fMove" style="margin-top:20px"><h2>Wrong team number?</h2><p class="muted">This moves your runs, groups and pictures to the right number and frees up this one. It works while you are the only person in the team.</p><label>Right team number<input name="team" inputmode="numeric" maxlength="6" autocomplete="off" required></label><button>Change team number</button></form><button id="tmLeave" style="margin-top:20px">Leave team</button></div>
+<div data-s="in"><h2>Team <span class="tmNo"></span></h2><p><strong class="tmMail"></strong>, <span id="tmRole"></span>. Scores, run groups and pictures are shared with your team.</p><div id="tmCoach"><h2 style="margin-top:20px">People</h2><div id="tmList"></div></div><form id="fMove" style="margin-top:20px"><h2>Wrong team number?</h2><p class="muted">This moves your scores, groups and pictures to the right number and frees up this one. It works while you are the only person in the team.</p><label>Right team number<input name="team" inputmode="numeric" maxlength="6" autocomplete="off" required></label><button>Change team number</button></form><button id="tmLeave" style="margin-top:20px">Leave team</button></div>
 <p id="tmMsg" role="status"></p><button id="tmOut" hidden>Sign out</button></div></section>
 <style>.tm{max-width:900px}.tm form{display:grid;gap:14px;align-content:start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}.tm form[hidden]{display:none}.tm form button{justify-self:start}#tmMsg{min-height:1.5em;margin-block:14px;font-weight:700}.mem{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.mem strong{overflow-wrap:anywhere}</style>
 
-<section id="v-setup" hidden><div class="two"><div><h2>Runs and missions</h2><p class="muted">Each run is a group of missions in the full match. The scoring screen follows this order.</p><div class="gp" id="grpL"></div><p class="muted" id="grpRest" style="margin-bottom:12px"></p><button class="go" id="grpAdd">Add a run</button></div>
+<section id="v-setup" hidden><div class="two"><div><h2>Runs and missions</h2><p class="muted">Each run is a group of missions in the full match. The scoring screen follows this order.</p>
+<details class="how" id="runHow"><summary>How to group your missions into runs</summary><div class="hw">
+<p>A run is one trip your robot makes from the launch area. Group the missions it does on that trip.</p>
+<ol><li>Press <strong>Add a run</strong>.</li><li>Type its name, such as Run 1.</li><li>Tap its missions, in the order your robot does them. Then press <strong>Done</strong>.</li><li>Do the same for Run 2, Run 3 and so on.</li></ol>
+<div class="ex" role="img" aria-label="Example: Run 1 has missions M04 and M05. Run 2 has missions M10, M11 and M12."><b>Example</b><div><em>Run 1</em><i style="--h:140">M04</i><i style="--h:30">M05</i></div><div><em>Run 2</em><i style="--h:200">M10</i><i style="--h:330">M11</i><i style="--h:270">M12</i></div></div>
+<ul><li><strong>Change the order</strong> with the arrows, or drag a run by its title bar on the scoring screen of a tablet or computer.</li><li><strong>Move a mission</strong> by tapping it in another run. A mission can be in only one run.</li><li><strong>Missions not in a run</strong> still count. They show last.</li><li><strong>Practice one run:</strong> choose it under “What are you scoring?” It uses the missions of your run with the same name, Run 0 to Run 6.</li></ul>
+<p class="muted">Runs change only how missions are grouped, not the points. If you are signed in to a team, everyone in it sees the same runs. Otherwise they stay on this device.</p></div></details><div class="gp" id="grpL"></div><p class="muted" id="grpRest" style="margin-bottom:12px"></p><button class="go" id="grpAdd">Add a run</button></div>
 <div class="opts"><h2>Scoring screen</h2>
 <label for="type">What are you scoring?<select id="type"></select></label>
 <div><button id="planBtn" aria-expanded="false" aria-controls="plan">Choose missions</button><div id="plan" hidden style="margin-top:12px"><strong id="planT"></strong><p class="muted">Tap a mission to turn it on or off. Green with a tick is on. Only those missions show on the scoring screen.</p><div class="row" id="planL" style="margin-top:8px"></div></div></div>
-<div class="setup" style="margin:0"><label for="who">Scored by (initials)<input id="who" maxlength="12" autocomplete="off" placeholder="Optional"></label><label for="note">Run note<input id="note" maxlength="140" autocomplete="off" placeholder="New attachment"></label></div>
+<div class="setup" style="margin:0"><label for="who">Scored by (initials)<input id="who" maxlength="12" autocomplete="off" placeholder="Optional"></label><label for="note">Note<input id="note" maxlength="140" autocomplete="off" placeholder="New attachment"></label></div>
 <div id="prefs" style="display:grid;gap:16px"></div>
 <div><h2>Mission pictures</h2><p class="muted" id="picN"></p><p class="muted" style="margin-bottom:10px">Load a picture file, or your own photos named by mission, such as M01.jpg. A signed-in coach shares them with the team. Otherwise they stay on this device.</p><div class="row"><button id="picBtn">Load pictures</button><button id="picOff" hidden>Use the drawings</button></div><input type="file" id="picIn" accept="image/*,.json,application/json" multiple hidden></div>
 <div><button id="orderReset">Reset mission order</button></div></div></div></section>
@@ -149,14 +172,30 @@ main{padding-block:20px 60px}
 .mt{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 110px 110px;gap:4px 18px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
 @media(max-width:700px){.mt{grid-template-columns:1fr 1fr}.mt>:nth-child(1),.mt>:nth-child(2){grid-column:1/-1}}
 #toast{position:fixed;inset:74px 12px auto;margin:auto;max-width:520px;background:var(--dark);color:#fff;border:1.5px solid var(--lime);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:9}#toast button{background:var(--lime);color:var(--dark);border:0;flex:none}@media(max-width:700px){#toast{top:124px}}
+#helpBtn{background:transparent;color:#fff;border:2px solid #b79fcb;min-width:48px;padding:0;font:600 22px/1 Fredoka,sans-serif;display:grid;place-items:center}#tReset,#clear1{line-height:1.1;text-align:center;justify-content:center}
+.info span b:first-child::after{content:"i"/"";display:inline-grid;place-items:center;width:15px;height:15px;margin-left:6px;border:1.5px solid #fff;border-radius:50%;font:700 11px/1 'Nunito Sans',sans-serif;vertical-align:2px;opacity:.95}
+@media(max-width:700px){.top{column-gap:7px!important}.top>button{padding-inline:10px}#save1{white-space:normal;line-height:1.1;max-width:84px}#helpBtn{min-width:44px;padding:0!important}.clock button{padding-inline:10px;line-height:1.1}.clock #tGo{min-width:76px}#tReset{max-width:74px}}
+@media(max-width:700px){.info span b:first-child::after{width:13px;height:13px;margin-left:4px;font-size:10px;border-width:1.3px;vertical-align:1px}}
+#samp{flex:none;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;background:var(--lime);color:var(--dark);padding:6px 12px;font-weight:700;text-align:center}#samp[hidden]{display:none}#samp button{min-height:40px;padding:6px 14px;background:var(--dark);color:#fff;border:0}
+@media(max-width:1250px){#tReset,#clear1,#save1{white-space:normal;line-height:1.1;text-align:center}#tReset{max-width:78px;padding-inline:8px}#clear1{max-width:78px;padding-inline:8px}#save1{max-width:84px;padding-inline:10px}.top{gap:9px}#helpBtn,#menuBtn{flex:none}}@media(max-width:1250px) and (min-width:1001px){#menuBtn span{display:none}}@media(max-width:700px){#clear1{max-width:none}}@media(max-width:379px){.clock #tGo{padding-inline:6px!important;min-width:56px!important}}
+@media(max-width:800px) and (min-width:520px){.info .pic{width:33px;height:33px}}@media(max-width:1000px){.info span b:first-child::after{width:13px;height:13px;margin-left:3px;font-size:10px;border-width:1.3px}.info span{gap:2px}.tile .info{column-gap:5px;padding-inline:6px}}@media(max-width:519px) and (max-height:760px){.top{padding-block:4px!important;row-gap:4px!important}.top button{min-height:44px!important}.clock{padding-block:3px!important}.clock button{min-height:40px!important}#clear1{min-height:46px!important}#tot b{font-size:38px!important}}
+.sm .info span b:first-child::after{width:13px;height:13px;margin-left:4px;font-size:10px}.sm .info{column-gap:6px;padding-inline:7px}
+dialog.hp{margin:auto;width:min(720px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:0;border:0;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 24px 70px #000a;overflow:auto}dialog.hp::backdrop{background:#0d0615c9}
+.hp .hh{background:linear-gradient(100deg,#2a1246,#1a2a5e 60%,#0d5a55);color:#fff;padding:22px 24px 18px}.hp h2{font-size:clamp(24px,5vw,32px);line-height:1.12;margin:0;text-wrap:balance}.hp .hh p{margin:6px 0 0;color:#e5d6f2}.hp .hb{padding:18px 24px 22px}
+.hp ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}.hp li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 18px;align-items:center}.hp li h3{margin:0;font-size:19px}.hp li p{margin:2px 0 0}
+.hp .dm{display:flex;gap:6px;align-items:center;justify-content:center;background:#241041;border-radius:14px;padding:10px;min-height:66px;color:#fff;font:600 17px/1 Fredoka,sans-serif}.hp .dm i{font-style:normal;border-radius:9px;padding:9px 10px;background:#fff;color:#21142e;text-align:center}.hp .dm i.on{background:linear-gradient(180deg,#d9f77e,#a9d531);box-shadow:0 0 0 2px #4d6a08}
+.hp .tip{margin:16px 0 0;padding:11px 14px;border-radius:12px;background:var(--lilac)}.hp .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.hp .act .go{flex:1 1 200px}.hp details{border-bottom:1px solid var(--line)}.hp summary{cursor:pointer;padding:13px 0;font-weight:700;font-size:17px}.hp details p{margin:0 0 12px}.hp details p+p{margin-top:-4px}.hp .hh{position:relative}.hp .x{position:absolute;right:14px;top:14px;min-width:44px;min-height:44px;padding:0;background:#ffffff1f;color:#fff;border:0;font-size:22px}.hp .hh h2{padding-right:52px}
+@media(max-width:520px){.hp .hh{padding:16px 16px 13px}.hp .hb{padding:14px 16px 16px}.hp li{grid-template-columns:112px minmax(0,1fr);column-gap:12px}.hp .dm{font-size:14px;padding:8px 6px;min-height:58px;gap:4px}.hp .dm i{padding:7px 7px}.hp li p{font-size:15px;line-height:1.35}.hp li h3{font-size:17px}.hp ol{gap:9px}.hp .tip{margin-top:11px;padding:9px 12px;font-size:15px;line-height:1.35}.hp .act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.hp .act .go{grid-column:1/-1}.hp .act button{padding-inline:8px}#samp{font-size:14px;line-height:1.2;flex-wrap:nowrap;justify-content:space-between;text-align:left}#samp button{flex:none}.hp .hh p{font-size:15px}}
+.how{margin:4px 0 14px;background:var(--lilac);border-radius:14px}.how summary{cursor:pointer;font-weight:700;padding:12px 16px;min-height:44px}.hw{padding:0 16px 14px;display:grid;gap:10px}.hw p{margin:0}.hw ol,.hw ul{margin:0;padding-left:22px;display:grid;gap:5px}.hw .muted{color:inherit;opacity:.85}
+.ex{background:var(--card);border-radius:12px;padding:10px 14px;display:grid;gap:7px}.ex div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ex em{font-style:normal;font-weight:700;min-width:58px}.ex i{font-style:normal;font-weight:700;font-size:14px;padding:3px 9px;border-radius:8px;border:2px solid light-dark(oklch(.5 .13 var(--h)),oklch(.75 .12 var(--h)));background:light-dark(oklch(.94 .05 var(--h)),oklch(.33 .07 var(--h)))}
 </style>
 <section id="v-runs" hidden><div class="stats" id="stats"></div>
 <div class="setup"><label for="fType">Show<select id="fType"></select></label><label for="fSort">Order<select id="fSort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="hi">Highest score</option><option value="lo">Lowest score</option></select></label><label for="fQ">Search<input id="fQ" type="search" placeholder="Note, initials or date"></label></div>
 <div id="list"></div><div class="row" id="pager" style="justify-content:center;margin-top:12px"></div>
-<details class="tools"><summary>Export or move runs</summary><div class="row" style="margin-top:12px"><button id="csvCopy">Copy for a spreadsheet</button><button id="csvSave" hidden>Download CSV</button><button id="codeCopy">Copy this device's runs as a code</button></div><p class="muted" style="margin-block:8px 14px">To move runs to another device, copy the code here and paste it there.</p><label for="code">Paste a run code<textarea id="code" rows="3"></textarea></label><button id="codeIn" style="margin-top:8px">Add these runs</button></details></section>
+<details class="tools"><summary>Export or move scores</summary><div class="row" style="margin-top:12px"><button id="csvCopy">Copy for a spreadsheet</button><button id="csvSave" hidden>Download CSV</button><button id="codeCopy">Copy this device's scores as a code</button></div><p class="muted" style="margin-block:8px 14px">To move scores to another device, copy the code here and paste it there.</p><label for="code">Paste a score code<textarea id="code" rows="3"></textarea></label><button id="codeIn" style="margin-top:8px">Add these scores</button></details></section>
 
-<section id="v-missions" hidden><p class="muted" style="margin:6px 0 14px">Average points in the runs that included each mission, weakest first.</p>
-<div class="setup"><label for="mType">Runs of type<select id="mType"></select></label><label for="mN">How far back<select id="mN"><option value="20">Last 20 runs</option><option value="100">Last 100 runs</option><option value="0">All runs</option></select></label></div><div id="mlist"></div></section>
+<section id="v-missions" hidden><p class="muted" style="margin:6px 0 14px">Average points in the scores that included each mission, weakest first.</p>
+<div class="setup"><label for="mType">Type<select id="mType"></select></label><label for="mN">How far back<select id="mN"><option value="20">Last 20 scores</option><option value="100">Last 100 scores</option><option value="0">All scores</option></select></label></div><div id="mlist"></div></section>
 
 <p class="muted" id="foot" style="margin-top:32px">Unofficial practice sheet. Points follow the FIRST BIOGLOW Founders Edition calculator, checked December 28, 2026. Confirm event scores with the <a href="https://eventhub.firstinspires.org/scoresheet">official calculator</a> and the <a href="https://firstinspires.blob.core.windows.net/fll/challenge/2026-27/fll-challenge-bioglow-updates.pdf">latest challenge updates</a>.</p>
 </main>
@@ -168,7 +207,7 @@ main{padding-block:20px 60px}
 const y=(k,l,p,need)=>({t:'y',k,l,p,need}), n=(k,l,max,p,need)=>({t:'n',k,l,max,p,need});
 const ITEMS=[
 {id:'EI',n:'Equipment inspection',max:20,q:[y('ei','Robot and all equipment fit in one launch area, under 12 in. (305 mm)',20)],s:a=>a.ei?20:0},
-{id:'PT',n:'Precision tokens',max:50,q:[{t:'k',k:'pt',l:'Tap a token to remove it. Tap again to put it back.',max:6}],s:a=>[0,10,15,25,35,50,50][a.pt]},
+{id:'PT',n:'Precision tokens',max:50,q:[{t:'k',k:'pt',l:'You start with all six tokens, worth 50 points. Tap one each time you lose it. Tap again to put it back.',max:6}],s:a=>[0,10,15,25,35,50,50][a.pt]},
 {id:'M01',n:'Drone Survey',max:30,eq:1,q:[y('a1','Drone is off the mat',20),y('b1','Bonus: LiDAR map fully flipped, scan marker at least partly in the survey area',10,a=>a.a1)],s:a=>a.a1?20+(a.b1?10:0):0},
 {id:'M02',n:'Exploding Seeds',max:30,q:[n('a2','Seeds off the stalk',3,10)],s:a=>a.a2*10},
 {id:'M03',n:'Flip the Rock',max:30,q:[y('a3','Research flag is down',20),y('b3','Bonus: rock is back in its starting position',10,a=>a.a3)],s:a=>a.a3?20+(a.b3?10:0):0},
@@ -229,7 +268,7 @@ const early=new Set(), sharing={};
 function sharePlan(t){LS.set('de-plans',plans);LS.set('de-orders',orders);LS.set('de-groups',groups);if(mode==='team')delete mine[t];else{mine[t]=1;if(mode==='loading')early.add(t)}LS.set('de-mine',mine);
  clearTimeout(sharing[t]);if(mode==='team')sharing[t]=setTimeout(()=>{delete sharing[t];db.doc('plans/'+t.replace(' ','-')).set({t,ids:plans[t]||null,o:orderOf(t),...(t===FULL?{g:groups}:{})}).catch(()=>toast('The plan is saved here, but could not be shared with the team.'))},900)}
 const draft=()=>({type:S.type,a:S.a,who:$('who').value,note:$('note').value,edit:S.edit});
-const keep=()=>LS.set('de-draft',draft());
+let demo=null;const keep=()=>{if(!demo)LS.set('de-draft',draft())};
 
 // ---- toast
 let tt;const toast=(m,b,f)=>{const t=$('toast');t.children[0].textContent=m;const x=t.children[1];x.hidden=!b;x.textContent=b||'';x.onclick=()=>{t.hidden=true;f?.()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,b?7000:4000)};
@@ -259,7 +298,7 @@ M14:[['−5',-5],['+5',5],['Full',40,{a14:4,b14:4},'4 seeds in, all touching the
 M15:[[1,10,{a15:1},'10 points'],[2,20,{a15:1,b15:1},'20 points'],[3,30,{a15:1,b15:1,c15:1},'30 points'],['Full',40,{a15:1,b15:1,c15:1,d15:1},'all three and the dock bonus']]};
 // short words on the buttons, a rule under the name where there is room, and an icon
 const SAY={EI:['Fits launch area and height'],M01:['Drone off the mat','+ LiDAR map flipped'],M02:['1 seed off','2 seeds off','All 3 off'],M03:['Flag down','+ rock back in place'],M04:['1 leaf off','Both, katydid safe'],M05:['Root partly out','Root fully out'],M06:['1 leaf in nest','2 in nest','3 in nest','All 4 in nest'],M07:['Mycelium out','+ 1 link','+ 2 links'],M08:['Vine touching the mat'],M09:['Any 1 part','Any 2 parts','All 3 parts'],M10:['1 habitat safe','Both safe'],M11:['Root cover down on mat'],M12:['Tie on post','Cane raised','Tie and cane'],M13:['On platform, trees raised'],M14:['Take away','Seed in, or on mat','All 4 in, on the mat'],M15:['1 part','2 parts','3 parts','3 + dock bonus']};
-const NOTE={M02:'Seeds no longer touching the stalk',M04:'Katydid must stay in the habitat',M06:'Ant must be touching the nest',M07:'Links need the other team’s root',M09:'Platform up, camera out, seed off',M10:'Spider and snail in start position',M14:'5 per seed in, +5 if on the mat',M15:'Canopy, skylight, hatch. Dock bonus: one step up',PT:'Tap a token to remove it'};
+const NOTE={M02:'Seeds no longer touching the stalk',M04:'Katydid must stay in the habitat',M06:'Ant must be touching the nest',M07:'Links need the other team’s root',M09:'Platform up, camera out, seed off',M10:'Spider and snail in start position',M14:'5 per seed in, +5 if on the mat',M15:'Canopy, skylight, hatch. Dock bonus: one step up',PT:'You start with 50. Tap a token if you lose it.'};
 const IC={EI:'<path d="M8 6h16v22H8z"/><path d="M12 6V3h8v3M12 18l3 3 6-7"/>',PT:'<circle cx="16" cy="16" r="12"/><path d="M16 9l2.2 4.6 5 .6-3.7 3.4 1 5-4.500-2.500-4.500 2.500 1-5-3.700-3.400 5-.6z" fill="currentColor"/>',
 M01:'<path d="M11 14h10v6H11zM11 14L6 9M21 14l5-5M11 20l-4 4M21 20l4 4M2 9h8M22 9h8"/><circle cx="16" cy="17" r="1.500" fill="currentColor"/>',M02:'<path d="M16 29V15"/><g fill="currentColor"><ellipse cx="16" cy="9" rx="2.600" ry="4"/><ellipse cx="7" cy="13" rx="2.600" ry="4" transform="rotate(-50 7 13)"/><ellipse cx="25" cy="13" rx="2.600" ry="4" transform="rotate(50 25 13)"/></g><path d="M16 2v1M5 6l1 1M27 6l-1 1"/>',
 M03:'<path d="M4 26l4-10 8-5 8 4 4 11z" fill="currentColor" fill-opacity=".35"/><path d="M16 11V2l7 3-7 3"/>',M04:'<path d="M5 27C5 12 14 5 28 4c0 14-7 22-20 21M5 27l12-12" fill="currentColor" fill-opacity=".25"/>',
@@ -315,7 +354,7 @@ function paint(){
    c.querySelector(`[data-g=${q.k}]`)?.classList.toggle('off',!ok)}}
  $('tScore').textContent=$('rBig').textContent=s;$('tOf').textContent=`of ${m}`;$('tBar').style.width=(m?s/m*100:0)+'%';if(was0!==null&&was0!==s)pop($('tScore'));was0=s;$('rName').textContent=S.type+' result';sub(s);
  const mi=ids.filter(i=>MIS.includes(i)),ms=mi.reduce((x,i)=>x+p[i],0),rows=[];
- if(m!==GAME)rows.push(['Out of what this run can earn',s,m]);
+ if(m!==GAME)rows.push(['Out of the missions you chose',s,m]);
  rows.push(['Out of the whole game',s,GAME],['Missions only, out of all 15',ms,460]);
  $('rBars').replaceChildren(...rows.flatMap(([l,v,x])=>{const d=E('div','ln');d.append(E('span','',l),E('span','num',`${v} / ${x}`));return[d,bar(v,x)]}));
  const line=i=>{const d=E('div');d.append(E('span','',(i[0]==='M'?i+' ':'')+BY[i].n),bar(p[i],BY[i].max),E('span','num',`${p[i]} / ${BY[i].max}`));return d};
@@ -323,9 +362,9 @@ function paint(){
  for(const b of $('planL').children)b.setAttribute('aria-pressed',ids.includes(b.dataset.p));
  $('planT').textContent=`Missions in ${S.type}: ${ids.length} of ${ALL.length} on, ${m} points possible`;
  if(!drag)fitBoard();
- $('mClear').textContent=$('clear').textContent=S.edit?'Cancel editing':'Clear sheet';
- $('clear1').textContent=S.edit?'Cancel':'Clear';$('clear1').setAttribute('aria-label',S.edit?'Cancel editing':'Clear sheet');
- for(const b of['save1','save2'])$(b).textContent=S.edit?'Save changes':'Save run';
+ $('mClear').textContent=$('clear').textContent=S.edit?'Cancel editing':'Clear score';
+ $('clear1').textContent=S.edit?'Cancel':'Clear score';$('clear1').setAttribute('aria-label',S.edit?'Cancel editing':'Clear score');
+ for(const b of['save1','save2'])$(b).textContent=S.edit?'Save changes':'Save score';
 }
 const fmt=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});const when=t=>fmt.format(t);
 function fix(){const a=S.a;for(const i of ITEMS)for(const q of i.q)if(q.need&&!q.need(a))a[q.k]=0;a.b14=Math.min(a.b14,a.a14)}
@@ -337,6 +376,15 @@ $('pFull').onclick=()=>{const i=BY[sel],full=i.s(S.a)===i.max;for(const q of i.q
 function openM(id){sel=id;$('v-score').classList.add('open');$('board').inert=true;paint();$('c-'+id).scrollTop=0;$('c-'+id).querySelector('h2').focus()}
 function closeM(f=true){$('v-score').classList.remove('open');$('board').inert=false;fitBoard();if(f)tileOf[sel].firstChild.focus()}
 $('pBack').onclick=()=>closeM();$('v-score').addEventListener('click',e=>{if(e.target===$('v-score'))closeM()});
+// ---- welcome on the first visit, the guide, and a sample match that is never saved
+const dlgs=['welcome','guide'];for(const d of dlgs)$(d).addEventListener('close',()=>LS.set('de-seen',1));
+const shut=()=>dlgs.forEach(d=>$(d).open&&$(d).close()),guide=()=>{shut();menu(false);$('guide').showModal();$('guide').scrollTop=0};
+$('helpBtn').onclick=$('mHelp').onclick=$('wMore').onclick=guide;$('gX').onclick=$('gGo').onclick=$('wGo').onclick=shut;
+function endDemo(){if(demo)load(demo);toast('Your own score is back.')}
+$('sampEnd').onclick=endDemo;
+$('gRuns').onclick=()=>{shut();if(demo)endDemo();location.hash='setup';route();$('runHow').open=true;$('runHow').scrollIntoView({block:'nearest'});$('grpAdd').focus({preventScroll:true})};
+$('wTry').onclick=$('gTry').onclick=()=>{shut();closeM(false);location.hash='score';route();const old=demo||structuredClone(draft());demo=old;S.type=FULL;S.edit=null;S.a={...DEF};for(const[i,k]of[['EI',0],['M01',1],['M02',1],['M03',0],['M05',1],['M06',2],['M08',0],['M12',1]])setLevel(i,k);S.a.pt=4;tok=[1,1,1,1,0,0].map(Boolean);fix();paint();
+ $('samp').children[0].textContent='Sample match: tap anything to try it. Nothing is saved.';$('samp').hidden=false};
 // ---- menu
 const menu=o=>{$('menu').hidden=!o;$('menuBtn').setAttribute('aria-expanded',o);if(o){$('toast').hidden=true;$('menu').querySelector('a').focus()}};
 $('menuBtn').onclick=e=>{e.stopPropagation();menu($('menu').hidden)};document.addEventListener('click',()=>menu(false));$('tot').onclick=()=>{location.hash='result';route()};
@@ -394,7 +442,7 @@ async function shrink(f){const b=await createImageBitmap(f),k=Math.min(1,440/Mat
 $('picIn').onchange=async()=>{const team_=mode==='team'&&me?.role==='coach',m=team_?{}:LS.get('de-pics',null)||{},bad=[];let n=0,more='';
  for(const f of $('picIn').files)try{if(/\.json$/i.test(f.name)){const j=JSON.parse(await f.text());for(const[k,v]of Object.entries(j.pictures||{}))if(tileOf[k]&&typeof v?.webp==='string'&&PICOK.test('data:image/webp;base64,'+v.webp)){m[k]={s:'data:image/webp;base64,'+v.webp,r:v.w/v.h,c:j.credit};n++}
     if(j.plan&&(!me||me.team===j.team)){groups=normGroups(j.plan.g);orders[FULL]=j.plan.o.map(String);paint();sharePlan(FULL);more+=' Run groups set.'}
-    if(Array.isArray(j.runs)&&(!me||me.team===j.team)){const l=j.runs.map(x=>x&&/^[a-z0-9]{8,40}$/.test(x.id)?norm(x.id,x,'device'):null).filter(r=>r&&!team.has(r.id));for(const r of l)device.set(r.id,r);saveDevice();const c=mode==='team'?await push(l):l.length;more+=` ${c} saved ${c===1?'run':'runs'} added.`}}
+    if(Array.isArray(j.runs)&&(!me||me.team===j.team)){const l=j.runs.map(x=>x&&/^[a-z0-9]{8,40}$/.test(x.id)?norm(x.id,x,'device'):null).filter(r=>r&&!team.has(r.id));for(const r of l)device.set(r.id,r);saveDevice();const c=mode==='team'?await push(l):l.length;more+=` ${c} saved ${c===1?'score':'scores'} added.`}}
   else{const id=idIn(f.name);if(!id){bad.push(f.name);continue}m[id]=await shrink(f);n++}}catch{bad.push(f.name)}
  $('picIn').value='';let ok=true;if(n){LS.set('de-draw',0);if(team_)try{for(const[k,v]of Object.entries(m)){await quick(db.doc('pics/'+k).set(v));teamPics[k]=v}}catch(e){ok=false}else ok=LS.set('de-pics',m)}showPics();
  toast(!ok?'The pictures could not be saved.'+more:n?`Loaded ${n} ${n===1?'picture':'pictures'} ${team_?'for your team':'on this device'}.`+more+(bad.length?` Skipped ${bad.length}.`:''):'No pictures loaded. Put the mission number in each file name, such as M01.jpg.')};
@@ -445,7 +493,7 @@ function paintGroups(){const sig=JSON.stringify([groups.map(g=>g.id),gOpen]);$('
    r.append(n,B('sq','Move up',mv(-1),!k,arrow('M4 11l5-5 5 5')),B('sq','Move down',mv(1),k===groups.length-1,arrow('M4 7l5 5 5-5')),eb);
    d.append(r,E('div','has'));
    if(gOpen===g.id){const c=E('div','row');ed.append(E('p','muted','Tap the missions for this run, in the order your robot does them.'),c);c.style.marginBlock='8px 12px';
-    for(const i of ALL){const b=E('button','chip',i);b.title=BY[i].n;b.setAttribute('aria-label',i+' '+BY[i].n);b.dataset.gi=i;b.onclick=()=>{const on=groups.find(x=>x.id===g.id).ids.includes(i);groups=groups.map(x=>({...x,ids:x.id===g.id&&!on?[...x.ids,i]:x.ids.filter(j=>j!==i)}));if(!on)orders[FULL]=[...orderOf(FULL).filter(j=>j!==i),i];paint();sharePlan(FULL)};c.append(b)}
+    for(const i of ALL){const b=E('button','chip',i+' '+BY[i].n);b.setAttribute('aria-label',i+' '+BY[i].n);b.dataset.gi=i;b.onclick=()=>{const on=groups.find(x=>x.id===g.id).ids.includes(i);groups=groups.map(x=>({...x,ids:x.id===g.id&&!on?[...x.ids,i]:x.ids.filter(j=>j!==i)}));if(!on)orders[FULL]=[...orderOf(FULL).filter(j=>j!==i),i];paint();sharePlan(FULL)};c.append(b)}
     ed.append(B('','Delete run',()=>{const back=snapG(),nm=nameOf(g.id);groups=groups.filter(x=>x.id!==g.id);gOpen=null;paint();sharePlan(FULL);toast(`Deleted ${nm}. Its missions are no longer in a run.`,'Undo',back)}));d.append(ed)}
    return d}))}
  const o=orderOf(FULL);groups.forEach((g,k)=>{const d=$('grpL').children[k],n=d.querySelector('.nm');if(document.activeElement!==n)n.value=g.n;
@@ -455,8 +503,8 @@ function paintGroups(){const sig=JSON.stringify([groups.map(g=>g.id),gOpen]);$('
 $('grpAdd').onclick=()=>{let k=0;while(groups.some(g=>g.n==='Run '+k))k++;groups=[...groups,{id:newId().slice(-10),n:'Run '+k,ids:[]}];gOpen=groups.at(-1).id;paint();sharePlan(FULL)};
 $('orderReset').onclick=()=>{const t=S.type,o=orders[t];delete orders[t];paint();sharePlan(t);toast('Missions are back in number order.','Undo',()=>{orders[t]=o;paint();sharePlan(t)})};
 function blank(){S.a={...DEF};S.edit=null;$('note').value='';closeM(false);paint();keep()}
-$('clear').onclick=$('mClear').onclick=$('clear1').onclick=()=>{const old=structuredClone(draft());blank();toast(old.edit?'Editing cancelled.':'Sheet cleared.','Undo',()=>load(old))};
-function load(d){S.type=TYPES.includes(d?.type)?d.type:'Full match';S.a=clean(d?.a);S.edit=d?.edit&&Array.isArray(d.edit.ids)?d.edit:null;$('who').value=d?.who||'';$('note').value=d?.note||'';fix();paint();keep()}
+$('clear').onclick=$('mClear').onclick=$('clear1').onclick=()=>{if(demo)return endDemo();const old=structuredClone(draft());blank();toast(old.edit?'Editing cancelled.':'Score cleared.','Undo',()=>load(old))};
+function load(d){demo=null;$('samp').hidden=true;S.type=TYPES.includes(d?.type)?d.type:'Full match';S.a=clean(d?.a);S.edit=d?.edit&&Array.isArray(d.edit.ids)?d.edit:null;$('who').value=d?.who||'';$('note').value=d?.note||'';fix();paint();keep()}
 
 // ---- saving
 const col=m=>db.collection(`months/${m}/runs`);const months=new Set();
@@ -465,35 +513,35 @@ async function put(r){const m=r.month||monthOf(r.ts);if(!months.has(m)){await qu
  team.set(r.id,{...r,src:'team',month:m,q:0})}
 function refused(e){if(e?.code==='permission-denied'){mode='read';banner()}return e?.code==='resource-exhausted'?'The team log has reached today’s free limit.':'The team log could not be reached.'}
 let busy=false;
-async function save(){if(busy)return;busy=true;for(const b of['save1','save2'])$(b).disabled=true;
+async function save(){if(busy)return;if(demo)return toast('This is a sample, so it is not saved.','End sample',endDemo);busy=true;for(const b of['save1','save2'])$(b).disabled=true;
  const ed=S.edit,r=norm(ed?.id||newId(),{ts:ed?.ts||Date.now(),t:S.type,w:$('who').value.trim(),n:$('note').value.trim(),ids:plan(),a:S.a,g:ed?ed.g:S.type===FULL?groups:[]},ed?.src||'team',ed?.month);
  let msg=null;
  try{if(ed?.src==='device'||mode!=='team'){if(ed?.src==='team'){msg='No changes saved: the team log is not open for editing here.';return}
-   r.src='device';r.q=mode==='loading'?1:0;device.set(r.id,r);if(!saveDevice()){device.delete(r.id);msg='This browser will not store runs. Copy the score before you leave.';return}
+   r.src='device';r.q=mode==='loading'?1:0;device.set(r.id,r);if(!saveDevice()){device.delete(r.id);msg='This browser will not store scores. Copy the score before you leave.';return}
    msg=`Saved ${r.s} of ${r.m} on this device.`}
   else{try{await put(r);msg=`Saved ${r.s} of ${r.m} to the team log.`}catch(e){const why=refused(e);if(ed){msg=why+' Your changes are still on the sheet.';return}
-   r.src='device';device.set(r.id,r);msg=saveDevice()?`${why} Saved ${r.s} of ${r.m} on this device instead.`:`${why} The run is still on the sheet.`;if(msg.endsWith('sheet.')){device.delete(r.id);return}}}
-  blank();if(!T.end)resetTimer();location.hash='score';route();dirty();toast(msg,'See runs',()=>{location.hash='runs';route()});msg=null}
+   r.src='device';device.set(r.id,r);msg=saveDevice()?`${why} Saved ${r.s} of ${r.m} on this device instead.`:`${why} The score is still on the sheet.`;if(msg.endsWith('sheet.')){device.delete(r.id);return}}}
+  blank();if(!T.end)resetTimer();location.hash='score';route();dirty();toast(msg,'See scores',()=>{location.hash='runs';route()});msg=null}
  finally{busy=false;for(const b of['save1','save2'])$(b).disabled=false;if(msg)toast(msg)}}
 $('save1').onclick=$('save2').onclick=save;
 async function push(list){let ok=0;for(const r of list){try{await put({...r,month:undefined});device.delete(r.id);ok++}catch(e){refused(e);break}}saveDevice();dirty();banner();return ok}
 async function removeRun(r){try{if(r.src==='team'){await quick(col(r.month).doc(r.id).delete());team.delete(r.id)}else{device.delete(r.id);saveDevice()}
-  dirty();toast(`Deleted a ${r.s}-point run.`,'Undo',async()=>{try{if(r.src==='team')await put(r);else{device.set(r.id,r);saveDevice()}dirty()}catch(e){toast(refused(e)+' The run was not restored.')}})}
+  dirty();toast(`Deleted a ${r.s}-point score.`,'Undo',async()=>{try{if(r.src==='team')await put(r);else{device.set(r.id,r);saveDevice()}dirty()}catch(e){toast(refused(e)+' The score was not restored.')}})}
  catch(e){toast(refused(e)+' Nothing was deleted.')}}
 
 // ---- saved runs
 let page=0;const PER=25;let cache=null;
 const runs=()=>cache||=[...team.values(),...[...device.values()].filter(r=>!team.has(r.id))].sort((a,b)=>b.ts-a.ts);
 let dq;function dirty(){cache=null;if(dq)return;dq=requestAnimationFrame(()=>{dq=0;show()})}
-function show(){need();const v=view();if(v==='runs')list();if(v==='missions')missions()}
+let seenHow='';function show(){need();const v=view();if(v==='setup'&&seenHow!==v)$('runHow').open=!groups.length;seenHow=v;if(v==='runs')list();if(v==='missions')missions()}
 const sum=(r,g)=>g.ids.reduce((s,i)=>s+r.p[i],0);
 function list(){const t=$('fType').value,q=$('fQ').value.trim().toLowerCase(),o=$('fSort').value;
  const base=runs().filter(r=>!t||r.t===t);let l=q?base.filter(r=>(r.n+' '+r.w+' '+r.t+' '+when(r.ts)).toLowerCase().includes(q)):base.slice();
  if(o==='old')l.reverse();if(o==='hi')l.sort((a,b)=>b.s-a.s);if(o==='lo')l.sort((a,b)=>a.s-b.s);
  const last=base.slice(0,10),avg=x=>x.length?Math.round(x.reduce((s,r)=>s+r.s,0)/x.length):0;
- $('stats').replaceChildren(...[['Runs saved',base.length.toLocaleString()],['Best score',base.reduce((m,r)=>Math.max(m,r.s),0)],['Average, last 10',avg(last)],['Average, all',avg(base)]].map(([k,v])=>{const d=E('div');d.append(E('b','num',v),k);return d}));
+ $('stats').replaceChildren(...[['Scores saved',base.length.toLocaleString()],['Best score',base.reduce((m,r)=>Math.max(m,r.s),0)],['Average, last 10',avg(last)],['Average, all',avg(base)]].map(([k,v])=>{const d=E('div');d.append(E('b','num',v),k);return d}));
  const pages=Math.max(1,Math.ceil(l.length/PER));page=Math.min(page,pages-1);
- if(!l.length){$('list').replaceChildren(E('p','empty',runs().length?'No runs match. Change the filter or search.':mode==='team'&&!got?'Loading the team log.':'No runs saved yet. Score one and it appears here.'));$('pager').replaceChildren();return}
+ if(!l.length){$('list').replaceChildren(E('p','empty',runs().length?'No scores match. Change the filter or search.':mode==='team'&&!got?'Loading the team log.':'No scores saved yet. Score a match, press Save score, and it appears here.'));$('pager').replaceChildren();return}
  $('list').replaceChildren(...l.slice(page*PER,page*PER+PER).map(r=>{const d=E('details','run'),s=E('summary'),i=E('div'),z=E('div');
   i.append(E('strong','',r.t),E('div','muted',[when(r.ts),r.w,r.n,r.src==='device'?'on this device only':''].filter(Boolean).join(', ')));
   z.append(E('div','muted',`of ${r.m} (${pct(r.s,r.m)})`),bar(r.s,r.m));s.append(E('b','num',r.s),i,z);
@@ -507,7 +555,7 @@ function list(){const t=$('fType').value,q=$('fQ').value.trim().toLowerCase(),o=
 for(const i of['fType','fSort','fQ'])$(i).oninput=()=>{page=0;list()};
 function missions(){const t=$('mType').value,k=+$('mN').value;let l=runs().filter(r=>!t||r.t===t);if(k)l=l.slice(0,k);
  const out=ALL.map(i=>{const x=l.filter(r=>r.ids.includes(i));return{i,c:x.length,avg:x.length?x.reduce((s,r)=>s+r.p[i],0)/x.length:0,full:x.filter(r=>r.p[i]===BY[i].max).length}}).filter(x=>x.c).sort((a,b)=>a.avg/BY[a.i].max-b.avg/BY[b.i].max);
- if(!out.length){$('mlist').replaceChildren(E('p','empty','Save a few runs and each mission’s success rate shows here.'));return}
+ if(!out.length){$('mlist').replaceChildren(E('p','empty','Save a few scores and each mission’s success rate shows here.'));return}
  const G=new Map();for(const r of l)for(const g of r.g){const x=G.get(g.n)||{c:0,s:0,m:0,f:0};const v=sum(r,g),z=maxOf(g.ids);x.c++;x.s+=v;x.m+=z;x.f+=v===z;G.set(g.n,x)}
  const gr=[...G].map(([n,x])=>{const d=E('div','mt'),f=v=>Math.round(v/x.c*10)/10;d.append(E('strong','',n),bar(x.s,x.m),E('span','num',`${f(x.s)} / ${f(x.m)}`),E('span','muted',`Full in ${x.f} of ${x.c}`));return d});
  const T=t=>{const h=E('h3','',t);h.style.marginTop='20px';return h};
@@ -516,14 +564,14 @@ $('mType').oninput=$('mN').oninput=missions;
 
 // ---- export and move
 const cell=v=>{v=String(v);if(/^[=+\-@\t]/.test(v))v="'"+v;return v};
-const table=()=>[['Date','Type','Scored by','Score','Run possible','Game possible',...ALL,'Groups','Note'],...runs().map(r=>[when(r.ts),r.t,r.w,r.s,r.m,GAME,...ALL.map(i=>r.p[i]??''),r.g.map(g=>`${g.n}: ${sum(r,g)}/${maxOf(g.ids)}`).join('; '),r.n])].map(r=>r.map(cell));
+const table=()=>[['Date','Type','Scored by','Score','Chosen missions possible','Game possible',...ALL,'Groups','Note'],...runs().map(r=>[when(r.ts),r.t,r.w,r.s,r.m,GAME,...ALL.map(i=>r.p[i]??''),r.g.map(g=>`${g.n}: ${sum(r,g)}/${maxOf(g.ids)}`).join('; '),r.n])].map(r=>r.map(cell));
 const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch{$('code').value=t;$('code').select();toast('Copying is blocked here. The text is selected in the box: copy it from there.')}};
 $('csvCopy').onclick=()=>copy(table().map(r=>r.map(c=>c.replace(/[\t\n]/g,' ')).join('\t')).join('\n'),'Copied. Paste it into a spreadsheet.');
-$('codeCopy').onclick=()=>device.size?copy(JSON.stringify([...device.values()].map(r=>({id:r.id,...pack(r)}))),`Copied ${device.size} runs.`):toast('No runs are stored only on this device.');
+$('codeCopy').onclick=()=>device.size?copy(JSON.stringify([...device.values()].map(r=>({id:r.id,...pack(r)}))),`Copied ${device.size} scores.`):toast('No scores are stored only on this device.');
 $('codeIn').onclick=async()=>{let l;try{l=JSON.parse($('code').value)}catch{}
  const ok=(Array.isArray(l)?l:[]).map(d=>d&&/^[a-z0-9]{8,40}$/.test(d.id)?norm(d.id,d,'device'):null).filter(r=>r&&!team.has(r.id)&&!device.has(r.id));
- if(!ok.length)return toast('No new runs found in that code.');for(const r of ok)device.set(r.id,r);saveDevice();$('code').value='';
- if(mode==='team'){const c=await push(ok);toast(`Added ${c} of ${ok.length} runs to the team log.`)}else{dirty();toast(`Added ${ok.length} runs to this device.`)}};
+ if(!ok.length)return toast('No new scores found in that code.');for(const r of ok)device.set(r.id,r);saveDevice();$('code').value='';
+ if(mode==='team'){const c=await push(ok);toast(`Added ${c} of ${ok.length} scores to the team log.`)}else{dirty();toast(`Added ${ok.length} scores to this device.`)}};
 
 // ---- match timer: 2:30, kept by the clock so it stays right if the tab sleeps or reloads
 const FULLT=150000;let T=LS.get('de-timer',null),beeped=false,actx=null,tick=0;
@@ -540,17 +588,17 @@ $('tGo').onclick=()=>{try{actx||=new AudioContext();actx.resume().catch(()=>{})}
  if(T.end)T={left:leftNow(),end:0};else{const l=leftNow()||FULLT;beeped=l<=30000;T={left:l,end:Date.now()+l}}runTimer()};
 $('tReset').onclick=resetTimer;addEventListener('visibilitychange',paintTimer);
 // ---- views
-const VIEWS={result:'Run result',runs:'Saved runs',missions:'Mission success',setup:'Settings',team:'Team'};
+const VIEWS={result:'Score summary',runs:'Saved scores',missions:'Mission success',setup:'Settings',team:'Team'};
 const view=()=>VIEWS[location.hash.slice(1)]?location.hash.slice(1):'score';let was='';
 function route(){const v=view();document.body.dataset.v=v;for(const x of['score',...Object.keys(VIEWS)])$('v-'+x).hidden=x!==v;$('vName').textContent=VIEWS[v]||'';for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');menu(false);if(v!==was){was=v;scrollTo(0,0)}if(v==='score')fitBoard();show()}
 addEventListener('hashchange',route);
 let late=false;
 function banner(){const b=$('banner');b.replaceChildren();const k=device.size;let m='';
  if(mode==='loading')m='Connecting to the team log. You can start scoring now.';
- if(mode==='local')m='Runs save on this device only. To share them with your team, sign in under Team.';
- if(mode==='read')m='You can score here and see the team’s runs. Your own runs save on this device: ask a coach to check your access under Team.';
+ if(mode==='local')m='Scores save on this device only. To share them with your team, sign in under Team.';
+ if(mode==='read')m='You can score here and see the team’s scores. Your own scores save on this device: ask a coach to check your access under Team.';
  if(mode==='team'&&late)m='The team log is slow to load, so the list may be out of date.';
- b.append(m);if(mode==='team'&&k){const x=E('button','',`Send ${k} ${k===1?'run':'runs'} from this device to the team log`);x.onclick=async()=>{x.disabled=true;const c=await push([...device.values()]);toast(`Sent ${c} runs to the team log.`)};b.append(' ',x)}
+ b.append(m);if(mode==='team'&&k){const x=E('button','',`Send ${k} ${k===1?'score':'scores'} from this device to the team log`);x.onclick=async()=>{x.disabled=true;const c=await push([...device.values()]);toast(`Sent ${c} scores to the team log.`)};b.append(' ',x)}
  b.hidden=!m&&!(mode==='team'&&k);sub(scoreOf(S.a,plan()).s)}
 
 // ---- team log: one collection a month, so thousands of runs stay quick to read
@@ -594,7 +642,7 @@ busyForm('fMove',async d=>{const n=teamNo(d.get('team')),old=me.team,u=auth.curr
  try{await join(n)}catch(x){return say(why(x))}
  say('Moving. Keep this page open.');
  try{for(const[p,v]of docs)await quick(fs.doc(B+p).set(v));for(const[p]of docs)if(!(await quick(fs.doc(B+p).get())).exists)throw{code:'slow'}}
- catch(x){await quick(fs.doc('users/'+u.uid).set({team:old})).catch(()=>{});return say('The move did not finish. Your runs are still under the old number.')}
+ catch(x){await quick(fs.doc('users/'+u.uid).set({team:old})).catch(()=>{});return say('The move did not finish. Your scores are still under the old number.')}
  try{for(const[p]of[...docs].reverse())await quick(fs.doc(A+p).delete());const b=fs.batch();b.delete(fs.doc(`${A}members/${u.uid}`));b.delete(fs.doc('teams/'+old));await quick(b.commit())}catch(x){say(`Moved to team ${n}, but team ${old} was not cleared.`)}
  for(const k of['de-groups','de-orders','de-plans'])LS.set(k,undefined);location.reload()});
 async function join(n){const u=auth.currentUser,t=fs.doc('teams/'+n),m=fs.doc(`teams/${n}/members/${u.uid}`),ts=Date.now();
@@ -642,6 +690,6 @@ async function connect(){mode=LS.get('de-in',0)?'loading':'local';banner();scree
 const hot=window.claude?.hot;hot?.snapshot?.(()=>draft());
 load(LS.get('de-draft',null));usePrefs();showPics();
 const start=d=>{if(d?.a)load(d)};hot?.ready?hot.ready(start):start(hot?.data);
-route();banner();runTimer();connect();
+route();banner();runTimer();if(!LS.get('de-seen',0)&&view()==='score')$('welcome').showModal();connect();
 }
 </script></body></html>
