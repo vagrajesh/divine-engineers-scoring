@@ -365,7 +365,7 @@ function fitBoard(){const bd=$('board'),W=bd.clientWidth,H=bd.clientHeight;if(!W
  const lines=(ids,w,f)=>{const o=[];let r=null,u=0;for(const i of ids){const z=Math.min(w,need(i)*f);if(r&&u+G+z<=w+.5){r.push(i);u+=G+z}else{o.push(r=[i]);u=z}}return o};
  // scale f widens the tiles: more rows, shorter tiles. Take the widest that leaves a comfortable height
  const plan1=(f,boxed)=>{const lab=boxed?LAB:0,pad=boxed?P:0,rows=[];
-  if(boxed)for(const x of L){const w=2*pad+(x.ids.length?x.ids.reduce((t,i)=>t+need(i)*f,0)+G*(x.ids.length-1):110),r=w<=W&&rows.find(r=>!r.multi&&r.w+G+w<=W+.5);
+  if(boxed)for(const x of L){const w=2*pad+(x.ids.length?x.ids.reduce((t,i)=>t+need(i)*f,0)+G*(x.ids.length-1):110),z=rows.at(-1),r=w<=W&&z&&!z.multi&&z.w+G+w<=W+.5?z:null;
     if(r){r.x.push(x);r.w+=G+w}else rows.push({x:[x],w,multi:w>W,l:w>W?lines(x.ids,W-2*pad,f):null})}
   else rows.push({x:[{g:null,ids:L.flatMap(x=>x.ids)}],multi:true,l:lines(L.flatMap(x=>x.ids),W,f)});
   const T=rows.reduce((t,r)=>t+(r.multi?r.l.length:1),0);return{rows,lab,pad,f,h:Math.min(190*k,(H-G*(rows.length-1)-rows.length*(lab+pad)-G*(T-rows.length))/T)}};
