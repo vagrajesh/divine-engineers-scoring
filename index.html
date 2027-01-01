@@ -51,9 +51,9 @@ nav a[aria-current]{background:#ffffff26;box-shadow:inset 0 -3px var(--lime)}
 @media(max-width:1099px){#tot{flex:1}}@media(max-width:900px){#tot{gap:8px}}
 </style>
 <header class="title"><div class="in"><span class="logos"><img src="logo-divine-engineers.png" alt="Divine Engineers logo" width="185" height="240"><img src="logo-fll-challenge.png" alt="FIRST LEGO League Challenge logo" width="432" height="240"><img src="logo-bioglow.png" alt="BIOGLOW season logo" width="420" height="240"></span><div style="flex:1 1 220px"><h1 id="vName">Settings</h1><p>Divine Engineers, team 67453</p></div>
-<nav aria-label="Views"><a href="#score" class="go">Back to scoring</a><a href="#result">Score summary</a><a href="#runs">Saved scores</a><a href="#missions">Mission success</a><a href="#setup">Settings</a><a href="#team" id="nTeam">Team</a></nav></div></header>
+<nav aria-label="Views"><a href="#score" class="go">Back to scoring</a><a href="#result">Score summary</a><a href="#runs">Saved scores</a><a href="#missions">Mission success</a><a href="#reports">Reports</a><a href="#setup">Settings</a><a href="#team" id="nTeam">Team</a></nav></div></header>
 <header class="top" id="top"><button id="tot" aria-label="Open score summary"><b class="num" id="tScore">0</b><span><strong id="tOf"></strong><small id="tSub"></small><span class="bar" style="display:block"><i id="tBar"></i></span></span></button><span class="logos"><img src="logo-divine-engineers.png" alt="Divine Engineers logo" width="185" height="240"><img src="logo-fll-challenge.png" alt="FIRST LEGO League Challenge logo" width="432" height="240"><img src="logo-bioglow.png" alt="BIOGLOW season logo" width="420" height="240"></span><svg id="art" viewBox="0 0 210 66" aria-hidden="true"><defs><linearGradient id="cap" x2="0" y2="1"><stop stop-color="#e58cff"/><stop offset="1" stop-color="#8a3fd1"/></linearGradient><linearGradient id="cp2" x2="0" y2="1"><stop stop-color="#6ff0dd"/><stop offset="1" stop-color="#1c9c93"/></linearGradient><radialGradient id="gl"><stop stop-color="#bbe34d" stop-opacity=".55"/><stop offset="1" stop-color="#bbe34d" stop-opacity="0"/></radialGradient></defs><ellipse cx="86" cy="44" rx="80" ry="34" fill="url(#gl)"/><path d="M0 66C10 40 22 30 34 26 28 40 24 52 22 66ZM150 66c4-22 18-34 34-38-8 12-12 26-12 38Z" fill="#0b3b45"/><path d="M61 66c3-12 3-20 1-30h13c-2 12-1 20 3 30Z" fill="#f5e6ff"/><path d="M36 38C38 18 54 8 69 8s31 10 33 30c-20 7-46 7-66 0Z" fill="url(#cap)"/><g fill="#ffe9ff"><circle cx="55" cy="24" r="4"/><circle cx="72" cy="17" r="3.4"/><circle cx="85" cy="28" r="4.4"/></g><path d="M116 66c2-8 2-13 1-20h9c-1 8 0 13 2 20Z" fill="#e0fffa"/><path d="M99 47c1-13 11-20 22-20s21 7 22 20c-13 5-31 5-44 0Z" fill="url(#cp2)"/><g fill="#eafffb"><circle cx="113" cy="38" r="2.8"/><circle cx="127" cy="35" r="3.2"/></g><g fill="#d9f77e"><circle cx="26" cy="16" r="2"/><circle cx="110" cy="13" r="2.4"/><circle cx="150" cy="22" r="1.8"/><circle cx="176" cy="12" r="2.2"/><circle cx="12" cy="34" r="1.6"/></g></svg><div class="clock" id="clock" role="group" aria-label="Match timer"><b class="num" id="tTime" role="timer">2:30</b><button id="tGo">Start</button><button id="tReset">Reset timer</button></div><button id="clear1" aria-label="Clear score">Clear score</button><button class="go" id="save1">Save score</button><button id="helpBtn" aria-label="How it works" title="How it works">?</button><button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2h16M2 8h16M2 14h16"/></svg><span>Menu</span></button>
-<div id="menu" hidden><button id="mHelp">How it works</button><a href="#result">Score summary</a><a href="#runs">Saved scores</a><a href="#missions">Mission success</a><a href="#setup">Settings</a><a href="#team" id="mTeam">Team sign-in</a><button id="mClear">Clear score</button><span class="logos"><img src="logo-divine-engineers.png" alt="Divine Engineers logo" width="185" height="240"><img src="logo-fll-challenge.png" alt="FIRST LEGO League Challenge logo" width="432" height="240"><img src="logo-bioglow.png" alt="BIOGLOW season logo" width="420" height="240"></span></div></header>
+<div id="menu" hidden><button id="mHelp">How it works</button><a href="#result">Score summary</a><a href="#runs">Saved scores</a><a href="#missions">Mission success</a><a href="#reports">Reports</a><a href="#setup">Settings</a><a href="#team" id="mTeam">Team sign-in</a><button id="mClear">Clear score</button><span class="logos"><img src="logo-divine-engineers.png" alt="Divine Engineers logo" width="185" height="240"><img src="logo-fll-challenge.png" alt="FIRST LEGO League Challenge logo" width="432" height="240"><img src="logo-bioglow.png" alt="BIOGLOW season logo" width="420" height="240"></span></div></header>
 
 <style>
 main{padding-block:20px 60px}
@@ -113,13 +113,16 @@ main{padding-block:20px 60px}
 <li><div class="dm" aria-hidden="true"><i class="on">Save score</i></div><div><h3>3. Save the score</h3><p>Your history and weakest missions are in the Menu.</p></div></li></ol>
 <p class="tip"><strong>Why does it start at 50?</strong> You begin with all six precision tokens. Tap a token each time you lose one.</p>
 <div class="act"><button class="go" id="wGo">Start scoring</button><button id="wTry">Try a sample match</button><button id="wMore">Read the guide</button></div></div></dialog>
+<dialog class="hp why" id="why" aria-labelledby="yH"><div class="hh"><h2 id="yH">Why were points missed?</h2><p id="yS"></p><button class="x" id="yX" aria-label="Close without saving">✕</button></div>
+<div class="hb"><p class="muted">Tap any reasons that fit. Skip the ones you don’t know.</p><button id="yAll"></button><div id="yL"></div></div>
+<div class="yf"><button id="yBack">Cancel</button><button class="go" id="yGo">Save reasons</button></div></dialog>
 <dialog class="hp" id="guide" aria-labelledby="gH"><div class="hh"><h2 id="gH">How it works</h2><p>Tap a question to open it.</p><button class="x" id="gX" aria-label="Close guide">✕</button></div><div class="hb">
-<details open><summary>How do I score a match?</summary><p>Press Start for the 2:30 timer. When the match ends, tap what the robot did on each mission. The total at the top updates as you go. Press Save score to keep it.</p></details>
+<details open><summary>How do I score a match?</summary><p>Press Start for the 2:30 timer. When the match ends, tap what the robot did on each mission. The total at the top updates as you go. Press Save score to keep it with the date and time. </p><p>To note why points were missed, press Add reasons after saving, or open the score later under Saved scores.</p></details>
 <details><summary>What do 1, 2, Part and Full mean?</summary><p>They are how much of the mission was done, with the points on each button. For example, on M06 “2” means two fragments are in the nest, for 20 points. “Full” earns everything.</p><p>Tap the same button again to undo it.</p></details>
 <details><summary>Where are the rules for a mission?</summary><p>Tap the mission’s name, or the ⓘ beside its number. You see a picture, each scoring condition and its points.</p></details>
 <details><summary>Why does the score start at 50?</summary><p>You begin with all six precision tokens. Six or five left are worth 50 points, four 35, three 25, two 15 and one 10. Tap a token when you lose it.</p></details>
 <details><summary>How do I group missions into runs?</summary><p>A run is one trip your robot makes from the launch area. Every team can set up its own.</p><p>1. Open Settings and press Add a run.<br>2. Type a name, such as Run 1.<br>3. Tap its missions in order, then press Done.<br>4. Do the same for Run 2, Run 3 and so on.</p><p><button id="gRuns">Set up my runs</button></p></details>
-<details><summary>Where are my saved scores?</summary><p>In the Menu. Saved scores lists every match, and you can edit or delete each one. Mission success shows which missions need practice.</p><p>Without signing in, scores stay in this browser on this device. Clearing the browser’s data deletes them, so download a copy under Saved scores now and then.</p></details>
+<details><summary>Where are my saved scores?</summary><p>In the Menu. Saved scores lists every match, and you can edit or delete each one. Mission success shows which missions need practice. Reports has graphs of your progress.</p><p>Without signing in, scores stay in this browser on this device. Clearing the browser’s data deletes them, so download a copy under Saved scores now and then.</p></details>
 <details><summary>How do I share scores with my team?</summary><p>Press Menu, then Team sign-in. Register with your email and team number. The first person to register is the head coach and approves everyone else. After that, scores, runs and pictures are shared with your team.</p></details>
 <details><summary>Is this the official scorer?</summary><p>No. It is a practice tool made by a team. Confirm event scores with the official calculator.</p></details>
 <div class="act"><button class="go" id="gTry">Try a sample match</button><button id="gGo">Close</button></div></div></dialog>
@@ -337,11 +340,23 @@ body.bricks .bk i{width:31px;height:18px}
 body.forest .tile .info{padding:5px 10px 1px 12px}body.forest .tile .lv{padding:3px 7px 8px;gap:5px}body.forest .txt .lv button{padding:1px 2px}body.forest .txt .lv em{line-height:1.08}body.forest .txt .lv button>span{gap:3px!important}
 body.forest .tiny .tile .info{padding:4px 9px 0 11px}body.forest .tiny .tile .lv{padding:2px 6px 5px}
 body.bricks #board:not(.tiny) .tile .info{padding-top:8px!important;padding-bottom:0}body.bricks #board:not(.tiny) .tile .lv{padding:2px 7px 9px!important;gap:6px}
+.why{overflow:hidden!important}.why[open]{display:flex;flex-direction:column}.why .hb{overflow:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain}.why .hh{flex:none}
+.yr{padding:14px 0;border-bottom:1px solid var(--line)}.yr:last-child{border:0}.yr h3{display:flex;justify-content:space-between;gap:12px;font-size:18px;margin-bottom:8px}.yr h3 span:last-child{white-space:nowrap}.yr .row{display:flex;flex-wrap:wrap;gap:7px}.yr .chip{min-height:44px;padding:6px 13px}.yr input{width:100%;margin-top:8px;min-height:44px}
+@media(max-width:600px){.why .hh{padding-block:12px}.yr .row{display:grid;grid-template-columns:1fr 1fr}.yr .chip{font-size:15px;line-height:1.2;padding:5px 8px}.yr .row .chip:last-child:nth-child(odd){grid-column:1/-1}}
+.yf{flex:none;display:flex;gap:10px;padding:12px 20px;border-top:1.5px solid var(--line);background:var(--card)}.yf .go{flex:1}.yf button{min-height:50px}
+.rs{margin:0 0 12px;padding-left:20px;display:grid;gap:4px}.mt .rz{grid-column:1/-1;font-size:15px}
+.rps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));align-items:start}.rp{--sr:light-dark(#257de0,#338ced);--ct:light-dark(#8d8796,#8b8397);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}.rp h3{font-size:20px}.rp .tk{font-weight:700;margin:6px 0 14px}.rp .muted{font-size:15px}
+.hr{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin:9px 0;line-height:1.25}.hr i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--ct);min-width:2px}.hr.on i{background:var(--sr)}.hr b{min-width:44px;text-align:right}.hr small{grid-column:2/-1;opacity:.8;font-size:14px}
+.rp svg{display:block;width:100%;touch-action:pan-y}.rp svg text{fill:currentColor;font-size:13px;opacity:.8}.rp .gr{stroke:var(--line)}.rp .ln{stroke:var(--sr);fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.rp .dt{fill:var(--ct);stroke:var(--card);stroke-width:1.5}.rp .ch{stroke:currentColor;opacity:.5}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-top:6px}.lg span::before{content:"";display:inline-block;margin-right:6px;width:9px;height:9px;border-radius:9px;background:var(--ct)}.lg span+span::before{width:18px;height:3px;vertical-align:3px;background:var(--sr)}.rp .rd{min-height:1.5em;margin-top:6px}.rp details{margin-top:10px}.rp summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:700}.rp .tb{max-height:260px;overflow:auto}.rp table{width:100%;border-collapse:collapse;font-size:15px}.rp td,.rp th{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line)}.rp td:last-child,.rp th:last-child{text-align:right}.warnr{background:var(--lilac);border-radius:12px;padding:12px 16px;margin-bottom:16px}
 </style>
 <section id="v-runs" hidden><div class="stats" id="stats"></div>
 <div class="setup"><label for="fType">Show<select id="fType"></select></label><label for="fSort">Order<select id="fSort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="hi">Highest score</option><option value="lo">Lowest score</option></select></label><label for="fQ">Search<input id="fQ" type="search" placeholder="Note, initials or date"></label></div>
 <div id="list"></div><div class="row" id="pager" style="justify-content:center;margin-top:12px"></div>
 <details class="tools"><summary>Export or move scores</summary><div class="row" style="margin-top:12px"><button id="csvCopy">Copy for a spreadsheet</button><button id="csvSave" hidden>Download CSV</button><button id="codeCopy">Copy this device's scores as a code</button></div><p class="muted" style="margin-block:8px 14px">To move scores to another device, copy the code here and paste it there.</p><label for="code">Paste a score code<textarea id="code" rows="3"></textarea></label><button id="codeIn" style="margin-top:8px">Add these scores</button></details></section>
+
+<section id="v-reports" hidden><p class="muted" style="margin:6px 0 14px">Graphs of your saved scores, to help you decide what to practice and fix.</p>
+<div class="setup"><label for="rType">What to show<select id="rType"></select></label><label for="rN">How far back<select id="rN"><option value="20">Last 20 scores</option><option value="50">Last 50 scores</option><option value="100">Last 100 scores</option><option value="0">All scores</option></select></label></div><div id="rOut"></div></section>
 
 <section id="v-missions" hidden><p class="muted" style="margin:6px 0 14px">Average points in the scores that included each mission, weakest first.</p>
 <div class="setup"><label for="mType">Type<select id="mType"></select></label><label for="mN">How far back<select id="mN"><option value="20">Last 20 scores</option><option value="100">Last 100 scores</option><option value="0">All scores</option></select></label></div><div id="mlist"></div></section>
@@ -388,6 +403,9 @@ const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{retur
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const monthOf=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 
+// reasons live inside the saved answers (a.why), so older scores and the team log's rules need no change
+const REASON={stuck:'Attachment stuck on mission',start:'Starting position incorrect',tool:'Tool inefficient',miss:'Mission not performed'};
+const normWhy=(w,ids)=>{const o={};if(w&&typeof w==='object')for(const i of ids){const v=w[i];if(!v||typeof v!=='object')continue;const r=Object.keys(REASON).filter(k=>Array.isArray(v.r)&&v.r.includes(k)),t=typeof v.t==='string'?v.t.trim().slice(0,200):'';if(r.length||t)o[i]={r,t}}return o};
 // ---- state
 let plans=LS.get('de-plans',{}), orders=LS.get('de-orders',{}), mine=LS.get('de-mine',{}), S={type:'Full match',a:{...DEF},edit:null}, db=null, mode='loading';
 const team=new Map(), device=new Map();
@@ -398,8 +416,8 @@ let groups=normGroups(LS.get('de-groups',[]));
 const norm=(id,d,src,month)=>{if(!d||!Number.isFinite(d.ts))return null;
  const ids=Array.isArray(d.ids)?ALL.filter(i=>d.ids.includes(i)):[];if(!ids.length)return null;
  const a=clean(d.a),{p,s}=scoreOf(a,ids);
- return{id,src,month,ts:d.ts,t:TYPES.includes(d.t)?d.t:'Full match',w:String(d.w||'').slice(0,12),n:String(d.n||'').slice(0,140),g:normGroups(d.g).map(g=>({n:g.n,ids:g.ids.filter(i=>ids.includes(i))})).filter(g=>g.ids.length),ids,a,p,s,m:maxOf(ids),q:d.q?1:0}};
-const pack=r=>({ts:r.ts,t:r.t,w:r.w,n:r.n,ids:r.ids,a:r.a,s:r.s,m:r.m,...(r.g.length?{g:r.g}:{})});
+ return{id,src,month,ts:d.ts,t:TYPES.includes(d.t)?d.t:'Full match',w:String(d.w||'').slice(0,12),n:String(d.n||'').slice(0,140),g:normGroups(d.g).map(g=>({n:g.n,ids:g.ids.filter(i=>ids.includes(i))})).filter(g=>g.ids.length),ids,a,p,s,why:normWhy(d.a?.why,ids.filter(i=>p[i]<BY[i].max)),m:maxOf(ids),q:d.q?1:0}};
+const pack=r=>({ts:r.ts,t:r.t,w:r.w,n:r.n,ids:r.ids,a:Object.keys(r.why).length?{...r.a,why:r.why}:r.a,s:r.s,m:r.m,...(r.g.length?{g:r.g}:{})});
 for(const d of LS.get('de-runs',[])){const r=d&&norm(String(d.id),d,'device');if(r)device.set(r.id,r)}
 const saveDevice=()=>LS.set('de-runs',[...device.values()].map(r=>({id:r.id,q:r.q,...pack(r)})));
 // a single run starts from the group with the same name, if there is one
@@ -664,16 +682,36 @@ async function put(r){const m=r.month||monthOf(r.ts);if(!months.has(m)){await qu
 function refused(e){if(e?.code==='permission-denied'){mode='read';banner()}return e?.code==='resource-exhausted'?'The team log has reached today’s free limit.':'The team log could not be reached.'}
 let busy=false;
 async function save(){if(busy)return;if(demo)return toast('This is a sample, so it is not saved.','End sample',endDemo);busy=true;for(const b of['save1','save2'])$(b).disabled=true;
- const ed=S.edit,r=norm(ed?.id||newId(),{ts:ed?.ts||Date.now(),t:S.type,w:$('who').value.trim(),n:$('note').value.trim(),ids:plan(),a:S.a,g:ed?ed.g:S.type===FULL?groups:[]},ed?.src||'team',ed?.month);
+ const ed=S.edit,r=norm(ed?.id||newId(),{ts:ed?.ts||Date.now(),t:S.type,w:$('who').value.trim(),n:$('note').value.trim(),ids:plan(),a:ed?{...S.a,why:ed.why}:S.a,g:ed?ed.g:S.type===FULL?groups:[]},ed?.src||'team',ed?.month);
  let msg=null;
  try{if(ed?.src==='device'||mode!=='team'){if(ed?.src==='team'){msg='No changes saved: the team log is not open for editing here.';return}
    r.src='device';r.q=mode==='loading'?1:0;device.set(r.id,r);if(!saveDevice()){device.delete(r.id);msg='This browser will not store scores. Copy the score before you leave.';return}
-   msg=`Saved ${r.s} of ${r.m} on this device.`}
-  else{try{await put(r);msg=`Saved ${r.s} of ${r.m} to the team log.`}catch(e){const why=refused(e);if(ed){msg=why+' Your changes are still on the sheet.';return}
+   msg=`Saved ${r.s} of ${r.m} on this device, ${when(r.ts)}.`}
+  else{try{await put(r);msg=`Saved ${r.s} of ${r.m} to the team log, ${when(r.ts)}.`}catch(e){const why=refused(e);if(ed){msg=why+' Your changes are still on the sheet.';return}
    r.src='device';device.set(r.id,r);msg=saveDevice()?`${why} Saved ${r.s} of ${r.m} on this device instead.`:`${why} The score is still on the sheet.`;if(msg.endsWith('sheet.')){device.delete(r.id);return}}}
-  blank();if(!T.end)resetTimer();location.hash='score';route();dirty();toast(msg,'See scores',()=>{location.hash='runs';route()});msg=null}
+  blank();if(!T.end)resetTimer();location.hash='score';route();dirty();if(missedIn(r).length&&!ed)toast(msg,'Add reasons',()=>{for(const[k,v]of[['fType',''],['fSort','new'],['fQ','']])$(k).value=v;page=0;openRun=r.id;location.hash='runs';route();askWhy(team.get(r.id)||device.get(r.id)||r)});else toast(msg,'See scores',()=>{location.hash='runs';route()});msg=null}
  finally{busy=false;for(const b of['save1','save2'])$(b).disabled=false;if(msg)toast(msg)}}
 $('save1').onclick=$('save2').onclick=save;
+// ---- why points were missed: added to a saved score, one or more reasons and a note per mission
+const label=i=>(i[0]==='M'?i+' ':'')+BY[i].n,missedIn=r=>r.ids.filter(i=>i!=='EI'&&r.p[i]<BY[i].max),canEdit=r=>r.src==='device'||mode==='team';
+const whyText=w=>[...w.r.map(k=>REASON[k]),...(w.t?[`“${w.t}”`]:[])].join(', ');
+let openRun=null,W=null;
+function askWhy(r,why){const l=missedIn(r);W={id:r.id,why:structuredClone(why||r.why),was:JSON.stringify(r.why)};openRun=r.id;
+ $('yS').textContent=`${r.s} of ${r.m} points, ${when(r.ts)}`;const zeros=l.filter(i=>!r.p[i]);$('yAll').hidden=zeros.length<2;$('yAll').textContent=`Mark all ${zeros.length} missions with 0 points as “${REASON.miss}”`;
+ const rows=()=>$('yL').replaceChildren(...l.map(i=>{const w=W.why[i]||{r:[],t:''},d=E('div','yr'),h=E('h3'),x=E('div','row'),t=E('input'),o=E('button','chip','Type a reason');
+  d.dataset.y=i;d.setAttribute('role','group');d.setAttribute('aria-label',label(i));h.append(E('span','',label(i)),E('span','num',`${r.p[i]}/${BY[i].max}`));
+  const set=f=>{const v=W.why[i]||{r:[],t:''};f(v);if(v.r.length||v.t)W.why[i]=v;else delete W.why[i]};
+  for(const[k,n]of Object.entries(REASON)){const b=E('button','chip',n);b.dataset.r=k;b.setAttribute('aria-pressed',w.r.includes(k));b.onclick=()=>{set(v=>{v.r=v.r.includes(k)?v.r.filter(y=>y!==k):[...v.r,k]});b.setAttribute('aria-pressed',!!W.why[i]?.r.includes(k))};x.append(b)}
+  t.maxLength=200;t.placeholder='What happened?';t.setAttribute('aria-label','Your own reason for '+label(i));t.value=w.t;t.hidden=!w.t;t.oninput=()=>set(v=>{v.t=t.value});
+  o.setAttribute('aria-expanded',!t.hidden);o.onclick=()=>{t.hidden=!t.hidden;o.setAttribute('aria-expanded',!t.hidden);if(t.hidden){t.value='';set(v=>{v.t=''})}else t.focus()};
+  x.append(o);d.append(h,x,t);return d}));
+ $('yAll').onclick=()=>{for(const i of zeros)W.why[i]||={r:['miss'],t:''};rows()};rows();$('why').showModal();$('why').querySelector('.hb').scrollTop=0}
+// closing without saving offers a way back
+$('why').addEventListener('close',()=>{const w=W;W=null;if(!w)return;const r=team.get(w.id)||device.get(w.id);if(r&&JSON.stringify(normWhy(w.why,missedIn(r)))!==w.was)toast('The reasons were not saved.','Go back',()=>askWhy(r,w.why))});
+$('yX').onclick=$('yBack').onclick=()=>$('why').close();
+$('yGo').onclick=async()=>{const w=W,r=team.get(w.id)||device.get(w.id);if(!r){W=null;$('why').close();return toast('This score was deleted, so there is nothing to add reasons to.')}
+ const n={...r,why:normWhy(w.why,missedIn(r))};$('yGo').disabled=true;try{if(r.src==='team')await put(n);else{device.set(r.id,n);if(!saveDevice()){device.set(r.id,r);throw 0}}W=null;$('why').close();dirty();toast(Object.keys(n.why).length?'Reasons saved.':'This score has no reasons.')}
+ catch(e){W=null;$('why').close();toast((e?refused(e):'This browser will not store the reasons.')+' The reasons were not saved.','Go back',()=>askWhy(r,w.why))}finally{$('yGo').disabled=false}};
 async function push(list){let ok=0;for(const r of list){try{await put({...r,month:undefined});device.delete(r.id);ok++}catch(e){refused(e);break}}saveDevice();dirty();banner();return ok}
 async function removeRun(r){try{if(r.src==='team'){await quick(col(r.month).doc(r.id).delete());team.delete(r.id)}else{device.delete(r.id);saveDevice()}
   dirty();toast(`Deleted a ${r.s}-point score.`,'Undo',async()=>{try{if(r.src==='team')await put(r);else{device.set(r.id,r);saveDevice()}dirty()}catch(e){toast(refused(e)+' The score was not restored.')}})}
@@ -683,38 +721,74 @@ async function removeRun(r){try{if(r.src==='team'){await quick(col(r.month).doc(
 let page=0;const PER=25;let cache=null;
 const runs=()=>cache||=[...team.values(),...[...device.values()].filter(r=>!team.has(r.id))].sort((a,b)=>b.ts-a.ts);
 let dq;function dirty(){cache=null;if(dq)return;dq=requestAnimationFrame(()=>{dq=0;show()})}
-let seenHow='';function show(){need();const v=view();if(v==='setup'&&seenHow!==v)$('runHow').open=!groups.length;seenHow=v;if(v==='runs')list();if(v==='missions')missions()}
+let seenHow='';function show(){need();const v=view();if(v==='setup'&&seenHow!==v)$('runHow').open=!groups.length;seenHow=v;if(v==='runs')list();if(v==='missions')missions();if(v==='reports')reports()}
 const sum=(r,g)=>g.ids.reduce((s,i)=>s+r.p[i],0);
 function list(){const t=$('fType').value,q=$('fQ').value.trim().toLowerCase(),o=$('fSort').value;
- const base=runs().filter(r=>!t||r.t===t);let l=q?base.filter(r=>(r.n+' '+r.w+' '+r.t+' '+when(r.ts)).toLowerCase().includes(q)):base.slice();
+ const base=runs().filter(r=>!t||r.t===t);let l=q?base.filter(r=>(r.n+' '+r.w+' '+r.t+' '+when(r.ts)+' '+Object.values(r.why).map(whyText).join(' ')).toLowerCase().includes(q)):base.slice();
  if(o==='old')l.reverse();if(o==='hi')l.sort((a,b)=>b.s-a.s);if(o==='lo')l.sort((a,b)=>a.s-b.s);
  const last=base.slice(0,10),avg=x=>x.length?Math.round(x.reduce((s,r)=>s+r.s,0)/x.length):0;
  $('stats').replaceChildren(...[['Scores saved',base.length.toLocaleString()],['Best score',base.reduce((m,r)=>Math.max(m,r.s),0)],['Average, last 10',avg(last)],['Average, all',avg(base)]].map(([k,v])=>{const d=E('div');d.append(E('b','num',v),k);return d}));
  const pages=Math.max(1,Math.ceil(l.length/PER));page=Math.min(page,pages-1);
  if(!l.length){$('list').replaceChildren(E('p','empty',runs().length?'No scores match. Change the filter or search.':mode==='team'&&!got?'Loading the team log.':'No scores saved yet. Score a match, press Save score, and it appears here.'));$('pager').replaceChildren();return}
- $('list').replaceChildren(...l.slice(page*PER,page*PER+PER).map(r=>{const d=E('details','run'),s=E('summary'),i=E('div'),z=E('div');
-  i.append(E('strong','',r.t),E('div','muted',[when(r.ts),r.w,r.n,r.src==='device'?'on this device only':''].filter(Boolean).join(', ')));
+ $('list').replaceChildren(...l.slice(page*PER,page*PER+PER).map(r=>{const d=E('details','run'),miss=missedIn(r).length;d.open=openRun===r.id;d.addEventListener('toggle',()=>{if(d.open)openRun=r.id;else if(openRun===r.id)openRun=null});const s=E('summary'),i=E('div'),z=E('div');
+  const nw=Object.keys(r.why).length;i.append(E('strong','',when(r.ts)),E('div','muted',[r.t,nw?`reasons for ${nw} ${nw===1?'mission':'missions'}`:miss?'no reasons yet':'',r.w,r.n,r.src==='device'?'on this device only':''].filter(Boolean).join(', ')));
   z.append(E('div','muted',`of ${r.m} (${pct(r.s,r.m)})`),bar(r.s,r.m));s.append(E('b','num',r.s),i,z);
   const b=E('div','body'),c=E('div','chips');const chip=k=>E('span',r.p[k]?'':'z',`${k} ${r.p[k]}/${BY[k].max}`);c.append(...r.ids.filter(k=>!r.g.some(g=>g.ids.includes(k))).map(chip));
   const gs=r.g.map(g=>{const x=E('div'),h=E('div','chips');x.append(E('strong','',`${g.n}: ${sum(r,g)} of ${maxOf(g.ids)}`));h.append(...g.ids.map(chip));x.append(h);return x});
   const w=E('div','row');if(r.src==='device'||mode==='team'){const e=E('button','','Edit'),x=E('button','','Delete');x.style.color='var(--bad)';
-   e.onclick=()=>{load({type:r.t,a:r.a,who:r.w,note:r.n,edit:{id:r.id,ts:r.ts,src:r.src,month:r.month||null,ids:r.ids,g:r.g}});closeM(false);location.hash='score';route()};x.onclick=()=>removeRun(r);w.append(e,x)}
-  b.append(E('p','muted',`${pct(r.s,GAME)} of the ${GAME}-point game`),...gs,c,w);d.append(s,b);return d}));
+   e.onclick=()=>{load({type:r.t,a:r.a,who:r.w,note:r.n,edit:{id:r.id,ts:r.ts,src:r.src,month:r.month||null,ids:r.ids,g:r.g,why:r.why}});closeM(false);location.hash='score';route()};x.onclick=()=>removeRun(r);if(miss){const y=E('button','go',Object.keys(r.why).length?'Change reasons':'Add reasons for missed points');y.onclick=()=>askWhy(r);w.append(y)}w.append(e,x)}
+  b.append(E('p','muted',`${pct(r.s,GAME)} of the ${GAME}-point game`),...gs,c);const wk=Object.keys(r.why);if(wk.length){const u=E('ul','rs');const li=(a,t)=>{const x=E('li');x.append(E('strong','',a+': '),t);return x};u.append(...Object.keys(REASON).map(k=>[REASON[k],wk.filter(i=>r.why[i].r.includes(k))]).filter(x=>x[1].length).map(([n,l])=>li(n,l.join(', '))),...wk.filter(i=>r.why[i].t).map(i=>li(label(i),'“'+r.why[i].t+'”')));b.append(E('strong','','Why points were missed'),u)}b.append(w);d.append(s,b);return d}));
  const P=E('button','','Previous'),N=E('button','','Next');P.disabled=!page;N.disabled=page>=pages-1;P.onclick=()=>{page--;list()};N.onclick=()=>{page++;list()};
  $('pager').replaceChildren(P,E('span','',`Page ${page+1} of ${pages}`),N)}
 for(const i of['fType','fSort','fQ'])$(i).oninput=()=>{page=0;list()};
+const tally=l=>{const o={};let t=0;for(const w of l)if(w){for(const k of w.r)o[k]=(o[k]||0)+1;if(w.t)t++}return[...Object.entries(o).map(([k,n])=>[REASON[k],n]),...(t?[['Own reason',t]]:[])].sort((a,b)=>b[1]-a[1])};
 function missions(){const t=$('mType').value,k=+$('mN').value;let l=runs().filter(r=>!t||r.t===t);if(k)l=l.slice(0,k);
- const out=ALL.map(i=>{const x=l.filter(r=>r.ids.includes(i));return{i,c:x.length,avg:x.length?x.reduce((s,r)=>s+r.p[i],0)/x.length:0,full:x.filter(r=>r.p[i]===BY[i].max).length}}).filter(x=>x.c).sort((a,b)=>a.avg/BY[a.i].max-b.avg/BY[b.i].max);
+ const out=ALL.map(i=>{const x=l.filter(r=>r.ids.includes(i));return{i,c:x.length,avg:x.length?x.reduce((s,r)=>s+r.p[i],0)/x.length:0,full:x.filter(r=>r.p[i]===BY[i].max).length,why:tally(x.map(r=>r.why[i]))}}).filter(x=>x.c).sort((a,b)=>a.avg/BY[a.i].max-b.avg/BY[b.i].max);
  if(!out.length){$('mlist').replaceChildren(E('p','empty','Save a few scores and each mission’s success rate shows here.'));return}
  const G=new Map();for(const r of l)for(const g of r.g){const x=G.get(g.n)||{c:0,s:0,m:0,f:0};const v=sum(r,g),z=maxOf(g.ids);x.c++;x.s+=v;x.m+=z;x.f+=v===z;G.set(g.n,x)}
  const gr=[...G].map(([n,x])=>{const d=E('div','mt'),f=v=>Math.round(v/x.c*10)/10;d.append(E('strong','',n),bar(x.s,x.m),E('span','num',`${f(x.s)} / ${f(x.m)}`),E('span','muted',`Full in ${x.f} of ${x.c}`));return d});
  const T=t=>{const h=E('h3','',t);h.style.marginTop='20px';return h};
- $('mlist').replaceChildren(...(gr.length?[T('By group'),...gr,T('By mission')]:[]),...out.map(x=>{const d=E('div','mt');d.append(E('strong','',(x.i[0]==='M'?x.i+' ':'')+BY[x.i].n),bar(x.avg,BY[x.i].max),E('span','num',`${Math.round(x.avg*10)/10} / ${BY[x.i].max}`),E('span','muted',`Full in ${x.full} of ${x.c}`));return d}))}
+ const all=tally(l.flatMap(r=>Object.values(r.why))),am=all.reduce((s,x)=>s+x[1],0),ar=all.map(([n,c])=>{const d=E('div','mt');d.append(E('strong','',n),bar(c,am),E('span','num',`${c} ${c===1?'time':'times'}`),E('span','muted',pct(c,am)));return d});
+ $('mlist').replaceChildren(...(ar.length?[T('Why points were missed'),...ar]:[]),...(gr.length?[T('By group'),...gr]:[]),...(ar.length||gr.length?[T('By mission')]:[]),...out.map(x=>{const d=E('div','mt');d.append(E('strong','',(x.i[0]==='M'?x.i+' ':'')+BY[x.i].n),bar(x.avg,BY[x.i].max),E('span','num',`${Math.round(x.avg*10)/10} / ${BY[x.i].max}`),E('span','muted',`Full in ${x.full} of ${x.c}`));if(x.why.length)d.append(E('span','muted rz','Missed because: '+x.why.map(([n,c])=>`${n} (${c})`).join(', ')));return d}))}
 $('mType').oninput=$('mN').oninput=missions;
+
+// ---- reports: four graphs, each with its takeaway in words
+for(const t of TYPES)$('rType').append(new Option(t,t));
+const r1=v=>Math.round(v*10)/10,mean=x=>x.reduce((s,v)=>s+v,0)/x.length,NS='http://www.w3.org/2000/svg';
+const sv=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const hbars=(l,max,hi,u='')=>{const d=E('div');for(const[k,[n,v,sub]]of l.entries()){const r=E('div','hr'+(hi(v,k)?' on':'')),w=E('span'),i=E('i');i.style.width=(max?v/max*100:0)+'%';w.append(i);r.append(E('span','',n),w,E('b','num',v+u));if(sub)r.append(E('small','',sub));d.append(r)}return d};
+const panel=(h,q,take,...x)=>{const d=E('article','rp');d.append(E('h3','',h),E('p','muted',q),E('p','tk',take),...x);return d};
+let trend=null;
+function drawTrend(){if(!trend?.box.isConnected)return;const{box,l,avg,rd}=trend,W=Math.max(240,box.clientWidth),H=230,L=40,R=12,T=12,B=28,v=l.map(r=>r.s);let lo=Math.floor((Math.min(...v)-10)/50)*50,hi=Math.ceil((Math.max(...v)+10)/50)*50;lo=Math.max(0,lo);if(hi-lo<100)hi=lo+100;
+ const n=l.length,X=i=>n<2?(L+W-R)/2:L+8+i*(W-L-R-16)/(n-1),Y=s=>H-B-(s-lo)*(H-T-B)/(hi-lo),step=[50,100,200,500].find(s=>(hi-lo)/s<=5)||1000,s=sv('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img',tabindex:0,'aria-label':`Line graph of ${n} scores. First ${v[0]}, last ${v[n-1]}, lowest ${Math.min(...v)}, highest ${Math.max(...v)}. Use the left and right arrows to read each one.`});
+ for(let g=Math.ceil(lo/step)*step;g<=hi;g+=step)s.append(sv('line',{class:'gr',x1:L,x2:W-R,y1:Y(g),y2:Y(g)}),sv('text',{x:L-8,y:Y(g)+4,'text-anchor':'end'},g));
+ const day=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});s.append(sv('text',{x:n<2?X(0):L,y:H-6,'text-anchor':n<2?'middle':'start'},day(l[0].ts)));if(n>1)s.append(sv('text',{x:W-R,y:H-6,'text-anchor':'end'},day(l[n-1].ts)));
+ if(n>5)s.append(sv('polyline',{class:'ln',points:avg.map((a,i)=>a==null?'':X(i)+','+Y(a)).filter(Boolean).join(' ')}));if(n<=120)for(let i=0;i<n;i++)s.append(sv('circle',{class:'dt',cx:X(i),cy:Y(v[i]),r:n>50?3:5}));
+ const ch=sv('line',{class:'ch',y1:T,y2:H-B,x1:-9,x2:-9});s.append(ch);let at=n;const pick=i=>{at=Math.max(0,Math.min(n-1,i));ch.setAttribute('x1',X(at));ch.setAttribute('x2',X(at));rd.textContent=`${when(l[at].ts)}: ${v[at]} points`+(avg[at]==null?'':`, average of 5 is ${Math.round(avg[at])}`)};
+ const mv=e=>{const b=s.getBoundingClientRect(),x=(e.clientX-b.left)*W/b.width;pick(n<2?0:Math.round((x-L-8)*(n-1)/(W-L-R-16)))};s.onpointermove=s.onpointerdown=mv;s.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();pick(at+d)}};box.replaceChildren(s)}
+new ResizeObserver(()=>drawTrend()).observe($('rOut'));
+let allLost=false;
+function reports(){const t=$('rType').value,k=+$('rN').value;let l=runs().filter(r=>r.t===t);if(k)l=l.slice(0,k);l=l.slice().reverse();trend=null;
+ if(!l.length){$('rOut').replaceChildren(E('p','empty',mode==='team'&&!got?'Loading the team log.':`No saved scores for ${t} yet. Score a match and press Save score, and its graphs appear here.`));return}
+ const n=l.length,v=l.map(r=>r.s),avg=v.map((_,i)=>i<4?null:mean(v.slice(i-4,i+1))),out=[],P=E('div','rps');
+ if(n<10)out.push(E('p','warnr',`Only ${n} ${n===1?'score':'scores'} so far. Save about 10 before you trust a trend.`));
+ {const box=E('div'),rd=E('p','muted rd','Tap or point at the graph to read a score.'),lg=E('div','lg'),tb=E('table'),tr=(a,b,c)=>{const r=E('tr');r.append(E(c,'',a),E(c,'num',b));return r},d=E('details'),w=E('div','tb');lg.append(E('span','','Each score'),...(n>5?[E('span','','Average of the last 5')]:[]));tb.append(tr('Date and time','Score','th'),...l.slice().reverse().map(r=>tr(when(r.ts),r.s,'td')));w.append(tb);w.tabIndex=0;d.append(E('summary','','Show the numbers'),w);
+  let m=`Average so far: ${Math.round(mean(v))} points. Best: ${Math.max(...v)}.`;if(n>=10){const a=Math.round(mean(v.slice(-5))),b=Math.round(mean(v.slice(-10,-5))),x=a-b;m=Math.abs(x)<5?`About the same: the last 5 average ${a}, and the 5 before averaged ${b}.`:`${x>0?'Up':'Down'} ${Math.abs(x)} points: the last 5 average ${a}, and the 5 before averaged ${b}.`}
+  P.append(panel('Score trend','Are we improving?',m,box,lg,rd,d));trend={box,l,avg,rd}}
+ {const x=ALL.filter(i=>i!=='EI').map(i=>{const z=l.filter(r=>r.ids.includes(i));return z.length?[label(i),r1(BY[i].max-mean(z.map(r=>r.p[i])))]:null}).filter(z=>z&&z[1]>0).sort((a,b)=>b[1]-a[1]),show=allLost?x:x.slice(0,6),b=[];
+  if(x.length>6){const e=E('button','',allLost?'Show the top 6':`Show all ${x.length}`);e.onclick=()=>{allLost=!allLost;reports()};b.push(e)}
+  P.append(panel('Points lost by mission','What should we practice first? Average points missed each time.',x.length?`Start with ${x[0][0]}: about ${x[0][1]} points to win back.`:'Nothing lost. Every mission got full points.',hbars(show,x[0]?.[1],z=>z>=x[Math.min(2,x.length-1)][1]),...b))}
+ {const G=new Map(),add=(g,f)=>{const z=G.get(g)||[0,0];z[0]++;z[1]+=f;G.set(g,z)};for(const r of l)if(t===FULL)for(const g of r.g)add(g.n,+(sum(r,g)===maxOf(g.ids)));else add(t,+(r.s===r.m));
+  const x=[...G].map(([g,[c,f]])=>[g,Math.round(f/c*100),`Full points in ${f} of ${c}`]).sort((a,b)=>a[1]-b[1]||a[0].localeCompare(b[0],undefined,{numeric:true})),lo=x[0]?.[1];
+  P.append(panel('Run reliability','Which run can we trust? How often each run got full points.',!x.length?'No runs in these scores yet. Set up your runs in Settings, then save a match.':lo===100?'Every run got full points every time.':x.length>1&&lo===x.at(-1)[1]?`Every run got full points ${lo}% of the time.`:`Work on ${x[0][0]} first: full points in ${lo}% of scores.`,hbars(x,100,(z)=>z===lo&&lo<100,'%')))}
+ {const x=tally(l.flatMap(r=>Object.values(r.why))),c=l.filter(r=>Object.keys(r.why).length).length;P.append(panel('Reasons for missed points','What should we fix? Times each reason was noted.',x.length?`Most common: ${x[0][0]}, ${x[0][1]} ${x[0][1]===1?'time':'times'}.`:'No reasons noted yet. Open a score under Saved scores and press “Add reasons for missed points”.',hbars(x,x[0]?.[1],z=>z===x[0][1]),...(x.length?[E('p','muted',`Reasons were added to ${c} of ${n} ${n===1?'score':'scores'}.`)]:[])))}
+ $('rOut').replaceChildren(...out,P);drawTrend()}
+$('rType').oninput=$('rN').oninput=reports;
 
 // ---- export and move
 const cell=v=>{v=String(v);if(/^[=+\-@\t]/.test(v))v="'"+v;return v};
-const table=()=>[['Date','Type','Scored by','Score','Chosen missions possible','Game possible',...ALL,'Groups','Note'],...runs().map(r=>[when(r.ts),r.t,r.w,r.s,r.m,GAME,...ALL.map(i=>r.p[i]??''),r.g.map(g=>`${g.n}: ${sum(r,g)}/${maxOf(g.ids)}`).join('; '),r.n])].map(r=>r.map(cell));
+const two=n=>String(n).padStart(2,'0'),isoD=t=>{const d=new Date(t);return`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`},isoT=t=>{const d=new Date(t);return two(d.getHours())+':'+two(d.getMinutes())};
+const table=()=>[['Date','Time','Type','Scored by','Score','Chosen missions possible','Game possible',...ALL,'Groups','Why points were missed','Note'],...runs().map(r=>[isoD(r.ts),isoT(r.ts),r.t,r.w,r.s,r.m,GAME,...ALL.map(i=>r.p[i]??''),r.g.map(g=>`${g.n}: ${sum(r,g)}/${maxOf(g.ids)}`).join('; '),Object.entries(r.why).map(([i,w])=>`${i}: ${whyText(w)}`).join('; '),r.n])].map(r=>r.map(cell));
 const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch{$('code').value=t;$('code').select();toast('Copying is blocked here. The text is selected in the box: copy it from there.')}};
 $('csvCopy').onclick=()=>copy(table().map(r=>r.map(c=>c.replace(/[\t\n]/g,' ')).join('\t')).join('\n'),'Copied. Paste it into a spreadsheet.');
 $('codeCopy').onclick=()=>device.size?copy(JSON.stringify([...device.values()].map(r=>({id:r.id,...pack(r)}))),`Copied ${device.size} scores.`):toast('No scores are stored only on this device.');
@@ -738,12 +812,12 @@ $('tGo').onclick=()=>{try{actx||=new AudioContext();actx.resume().catch(()=>{})}
  if(T.end)T={left:leftNow(),end:0};else{const l=leftNow()||FULLT;beeped=l<=30000;T={left:l,end:Date.now()+l}}runTimer()};
 $('tReset').onclick=resetTimer;addEventListener('visibilitychange',paintTimer);
 // ---- views
-const VIEWS={result:'Score summary',runs:'Saved scores',missions:'Mission success',setup:'Settings',team:'Team'};
+const VIEWS={result:'Score summary',runs:'Saved scores',missions:'Mission success',reports:'Reports',setup:'Settings',team:'Team'};
 const view=()=>VIEWS[location.hash.slice(1)]?location.hash.slice(1):'score';let was='';
 function route(){const v=view();document.body.dataset.v=v;for(const x of['score',...Object.keys(VIEWS)])$('v-'+x).hidden=x!==v;$('vName').textContent=VIEWS[v]||'';for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');menu(false);if(v!==was){was=v;scrollTo(0,0)}if(v==='score')fitBoard();show()}
 addEventListener('hashchange',route);
 let late=false;
-function banner(){const b=$('banner');b.replaceChildren();const k=device.size;let m='';
+function banner(){dirty();const b=$('banner');b.replaceChildren();const k=device.size;let m='';
  if(mode==='loading')m='Connecting to the team log. You can start scoring now.';
  if(mode==='local')m='Scores save on this device only. To share them with your team, sign in under Team.';
  if(mode==='read')m='You can score here and see the team’s scores. Your own scores save on this device: ask a coach to check your access under Team.';
@@ -831,7 +905,7 @@ function members(s){const l=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a
   const act=(t,f,c)=>{const b=E('button',c||'',t);b.setAttribute('aria-label',`${t}: ${x.email}`);b.onclick=async()=>{b.disabled=true;try{await quick(f());say('')}catch(e){say(e?.code==='permission-denied'?'The head coach cannot be changed or removed.':why(e));b.disabled=false}};r.append(b)};
   if(x.id!==me.uid){if(!x.ok)act('Approve',()=>ref.update({ok:true}),'go');else act(x.role==='coach'?'Make member':'Make coach',()=>ref.update({role:x.role==='coach'?'member':'coach'}));act(x.ok?'Remove':'Decline',()=>ref.delete())}
   d.append(i,r);return d}))}
-function need(){if(mode==='team'&&['runs','missions'].includes(view()))for(const m of months)watch(m)}
+function need(){if(mode==='team'&&['runs','missions','reports'].includes(view()))for(const m of months)watch(m)}
 async function connect(){mode=LS.get('de-in',0)?'loading':'local';banner();screen('load');
  $('csvSave').hidden=false;$('csvSave').onclick=()=>{const t=table().map(r=>r.map(c=>'"'+c.replace(/"/g,'""')+'"').join(',')).join('\r\n'),a=E('a'),u=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.href=u;a.download='bioglow-runs.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
  try{await lib('app');await Promise.all([lib('auth'),lib('firestore')])}catch{mode='local';banner();screen('off');return}
